@@ -1,0 +1,1556 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sancak ve Kılıç: Özgün Diyâr</title>
+  <style>
+    :root {
+      --bg: #0f1216;
+      --panel: #181d24;
+      --panel-2: #202731;
+      --border: #2f3846;
+      --text: #eef2f7;
+      --muted: #9aa6b8;
+      --accent: #e0a94c;
+      --accent-2: #4ea8de;
+      --ok: #4cc38a;
+      --warn: #e56b6f;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(224, 169, 76, 0.09), transparent 45%),
+        radial-gradient(circle at bottom left, rgba(78, 168, 222, 0.08), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    .wrap {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 1.2rem 1rem 3rem;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.2rem;
+      padding-bottom: 0.9rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.45rem;
+      letter-spacing: 0.4px;
+      color: var(--accent);
+    }
+
+    header p {
+      margin: 0.2rem 0 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .vol-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+      background: var(--panel);
+      border: 1px solid var(--border);
+      padding: 0.32rem 0.6rem;
+      border-radius: 8px;
+    }
+
+    .vol-wrap input[type="range"] {
+      width: 72px;
+      padding: 0;
+      accent-color: var(--accent);
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.1rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
+    }
+
+    .scene-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 6.2;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #0c0f14;
+      margin-bottom: 0.9rem;
+    }
+
+    .scene-frame svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .scene-overlay {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 0.7rem 0.95rem;
+      background: linear-gradient(transparent, rgba(10, 12, 16, 0.88));
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 0.5rem;
+      pointer-events: none;
+    }
+
+    .scene-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: #fff;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.8);
+    }
+
+    .scene-sub {
+      font-size: 0.8rem;
+      color: #d7dee9;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.8);
+    }
+
+    /* SVG Animasyonları */
+    @keyframes driftFog {
+      0% { transform: translateX(-18px); opacity: 0.35; }
+      50% { transform: translateX(18px); opacity: 0.6; }
+      100% { transform: translateX(-18px); opacity: 0.35; }
+    }
+    @keyframes flicker {
+      0%, 100% { transform: scaleY(1); opacity: 0.92; }
+      50% { transform: scaleY(1.12); opacity: 1; }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.35; }
+      50% { opacity: 0.8; }
+    }
+    @keyframes waveMove {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-40px); }
+    }
+    @keyframes riseEmber {
+      0% { transform: translateY(0); opacity: 0.9; }
+      100% { transform: translateY(-48px); opacity: 0; }
+    }
+    @keyframes bannerWave {
+      0%, 100% { transform: skewY(0deg); }
+      50% { transform: skewY(-4deg); }
+    }
+
+    .fog-anim { animation: driftFog 9s ease-in-out infinite; }
+    .fog-anim-slow { animation: driftFog 13s ease-in-out infinite reverse; }
+    .fire-anim { transform-box: fill-box; transform-origin: bottom center; animation: flicker 0.9s ease-in-out infinite; }
+    .glow-anim { animation: pulseGlow 3.2s ease-in-out infinite; }
+    .wave-anim { animation: waveMove 6s linear infinite; }
+    .ember-1 { animation: riseEmber 2.8s linear infinite; }
+    .ember-2 { animation: riseEmber 3.5s linear infinite 1.1s; }
+    .ember-3 { animation: riseEmber 2.4s linear infinite 0.5s; }
+    .banner-anim { transform-box: fill-box; transform-origin: left center; animation: bannerWave 2.4s ease-in-out infinite; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.9rem;
+    }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1rem;
+    }
+
+    .mode-card {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.9rem;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.12s ease, background 0.15s ease;
+    }
+
+    .mode-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .mode-card.active {
+      border-color: var(--accent);
+      background: rgba(224, 169, 76, 0.12);
+      box-shadow: inset 0 0 0 1px rgba(224, 169, 76, 0.35);
+    }
+
+    .mode-title { font-weight: 700; color: var(--accent); margin-bottom: 0.3rem; }
+    .mode-desc { font-size: 0.88rem; color: var(--muted); margin: 0; }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+      font-weight: 600;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 0.62rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    button {
+      padding: 0.6rem 0.88rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    button:hover:not(:disabled) { background: #293240; border-color: #465368; }
+    button:active:not(:disabled) { transform: scale(0.98); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    button.primary { background: var(--accent); color: #141619; border-color: var(--accent); }
+    button.primary:hover:not(:disabled) { background: #ebb65e; }
+    button.danger { background: rgba(229, 107, 111, 0.16); color: #ff9c9f; border-color: rgba(229, 107, 111, 0.4); }
+    button.danger:hover:not(:disabled) { background: rgba(229, 107, 111, 0.28); }
+    button.ghost { background: transparent; }
+
+    .row { display: flex; gap: 0.5rem; align-items: center; }
+    .row > input { flex: 1; }
+
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 0.65rem;
+    }
+
+    .stat-box {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 0.58rem 0.75rem;
+    }
+
+    .stat-label {
+      font-size: 0.73rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .stat-val { font-size: 1.04rem; font-weight: 700; margin-top: 0.1rem; }
+
+    .hp-track {
+      height: 6px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 0.35rem;
+    }
+
+    .hp-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #e56b6f, #e0a94c, #4cc38a);
+      transition: width 0.3s ease;
+    }
+
+    .meta-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.75rem;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .badge {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.22rem 0.65rem;
+    }
+
+    .narration {
+      font-size: 1.01rem;
+      white-space: pre-line;
+      margin-bottom: 0.9rem;
+    }
+
+    .roll-banner {
+      display: none;
+      margin-bottom: 0.9rem;
+      padding: 0.7rem 0.9rem;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      font-size: 0.92rem;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .roll-banner.show {
+      display: flex;
+      animation: popIn 0.25s ease;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.96); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .die-chip {
+      min-width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1rem;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid currentColor;
+    }
+
+    .roll-ok { border-color: rgba(76, 195, 138, 0.55); color: var(--ok); }
+    .roll-fail { border-color: rgba(229, 107, 111, 0.55); color: var(--warn); }
+
+    .choices {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .choice-btn {
+      text-align: left;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem 0.9rem;
+    }
+
+    .choice-tag {
+      font-size: 0.76rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      background: rgba(78, 168, 222, 0.14);
+      color: var(--accent-2);
+      border: 1px solid rgba(78, 168, 222, 0.3);
+      white-space: nowrap;
+    }
+
+    .custom-box {
+      margin-top: 0.9rem;
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .world-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.85rem;
+    }
+
+    .world-card {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.8rem;
+    }
+
+    .world-card h3 {
+      margin: 0 0 0.5rem;
+      font-size: 0.95rem;
+      color: var(--accent);
+    }
+
+    .mini-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      font-size: 0.88rem;
+    }
+
+    .mini-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.32rem 0;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.06);
+      gap: 0.5rem;
+    }
+
+    .mini-list li:last-child { border-bottom: none; }
+
+    .small-btn { padding: 0.28rem 0.55rem; font-size: 0.78rem; }
+
+    .log-list {
+      max-height: 220px;
+      overflow-y: auto;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .log-entry {
+      padding: 0.4rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Sancak ve Kılıç: Özgün Diyâr</h1>
+        <p>Animasyonlu sahne görselleri, dinamik müzik motoru ve d20 seçimli macera</p>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="ghost" onclick="toggleMusic()" id="musicBtn">Müzik: Kapalı</button>
+        <button type="button" class="ghost" onclick="toggleSound()" id="soundBtn">Efekt: Açık</button>
+        <div class="vol-wrap">
+          <span>Ses</span>
+          <input type="range" id="volRange" min="0" max="100" value="45" oninput="setVolume(this.value)" />
+        </div>
+        <button type="button" class="ghost" onclick="openSetup()">Yeni Karakter</button>
+        <button type="button" class="ghost" onclick="resetSave()">Kaydı Sil</button>
+      </div>
+    </header>
+
+    <!-- KURULUM EKRANI -->
+    <section id="setupPanel" class="panel">
+      <div class="scene-frame" id="previewFrame"></div>
+
+      <h2 style="margin: 0 0 0.75rem; font-size: 1.12rem;">1. Oyun Modunu Seç</h2>
+      <div class="mode-grid">
+        <div class="mode-card active" id="modeChoiceCard" onclick="selectMode('choice')">
+          <div class="mode-title">Sadece Seçim (Akıcı Hikâye)</div>
+          <p class="mode-desc">
+            Harita ve yönetim menüleri olmadan doğrudan sahnelere odaklan. Seçimlerin ve kendi yazdığın hamlelerle ilerle.
+          </p>
+        </div>
+        <div class="mode-card" id="modeOpenCard" onclick="selectMode('open')">
+          <div class="mode-title">Açık Dünya (Bölge, Bölük ve Çatışma)</div>
+          <p class="mode-desc">
+            Bölgeler arasında gez, birlik topla, baskın/çatışma yap, kumanya ve akçe yönet.
+          </p>
+        </div>
+      </div>
+
+      <h2 style="margin: 1rem 0 0.75rem; font-size: 1.12rem;">2. Karakterini Kur</h2>
+      <div class="grid-2">
+        <div>
+          <label for="charName">Karakter Adı</label>
+          <div class="row">
+            <input id="charName" type="text" placeholder="Adını yaz veya rastgele çek" />
+            <button type="button" onclick="randomizeName()">Rastgele</button>
+          </div>
+        </div>
+
+        <div>
+          <label for="startRegion">Başlangıç Bölgesi</label>
+          <select id="startRegion" onchange="updateSetupPreview()"></select>
+        </div>
+
+        <div>
+          <label for="fatherSelect">Baba Geçmişi</label>
+          <select id="fatherSelect"></select>
+        </div>
+
+        <div>
+          <label for="motherSelect">Anne Geçmişi</label>
+          <select id="motherSelect"></select>
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 1.1rem;">
+        <button type="button" onclick="randomizeAllSetup()">Tamamen Rastgele Kur</button>
+        <button type="button" class="primary" onclick="startGame()">Maceraya Başla</button>
+      </div>
+    </section>
+
+    <!-- OYUN EKRANI -->
+    <section id="gamePanel" class="hidden">
+      <div class="panel">
+        <div class="stats-bar" id="statsBar"></div>
+        <div class="meta-line" id="metaLine"></div>
+      </div>
+
+      <div class="panel">
+        <div class="scene-frame" id="sceneFrame"></div>
+        <div id="rollBanner" class="roll-banner"></div>
+        <div id="narration" class="narration"></div>
+        <div id="choices" class="choices"></div>
+
+        <div class="custom-box">
+          <label for="customAction">Kendi Hamleni Yaz (Serbest Seçim)</label>
+          <div class="row">
+            <input
+              id="customAction"
+              type="text"
+              placeholder="Örneğin: kamptaki gözcüyü gizlice sorgula, nehir kıyısını tara, elçiyi ikna et..."
+              onkeydown="if(event.key==='Enter') submitCustomAction()"
+            />
+            <button type="button" class="primary" onclick="submitCustomAction()">Hamleyi Yap</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- AÇIK DÜNYA PANELİ -->
+      <div id="openWorldPanel" class="panel hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.75rem;">
+          <h3 style="margin: 0; font-size: 1.05rem; color: var(--accent);">Açık Dünya ve Bölük Yönetimi</h3>
+          <button type="button" class="danger small-btn" id="skirmishBtn" onclick="startSkirmish()">Bölük Çatışması / Baskın</button>
+        </div>
+        <div class="world-grid">
+          <div class="world-card">
+            <h3>Bölgeler Arası Yolculuk</h3>
+            <ul class="mini-list" id="travelList"></ul>
+          </div>
+
+          <div class="world-card">
+            <h3>Bölük Birlikleri</h3>
+            <ul class="mini-list" id="troopList"></ul>
+          </div>
+
+          <div class="world-card">
+            <h3>Envanter ve İyileşme</h3>
+            <ul class="mini-list" id="invList"></ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3 style="margin: 0 0 0.5rem; font-size: 0.98rem; color: var(--muted);">Son Olay Günlüğü</h3>
+        <div id="logList" class="log-list"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const SAVE_KEY = "sancak_ve_kilic_ozgun_diyar_v2";
+
+    const NAMES = [
+      "Kaan", "Alara", "Bora", "Defne", "Emir", "Ece", "Aras", "Selin",
+      "Deniz", "Ceren", "Kaya", "İpek", "Mert", "Duru", "Tuna", "Lina"
+    ];
+
+    const REGIONS = [
+      {
+        id: "sisli_bozkir",
+        name: "Sisli Bozkır",
+        danger: 10,
+        desc: "Sabahları alçak sisle örtülen geniş otlaklar, kadim höyükler ve göçebe karakolları.",
+        theme: { skyTop: "#1a2634", skyBot: "#485a6a", hill1: "#25313a", hill2: "#161d24", accent: "#e0a94c", root: 146.83, scale: [0, 2, 3, 5, 7, 9, 10] } // D Dorian
+      },
+      {
+        id: "tuzlu_kiyi",
+        name: "Tuzlu Kıyı",
+        danger: 11,
+        desc: "Rüzgârlı kayalık koylar, batık tekne iskeleleri ve fırtına gemicilerinin uğrak yerleri.",
+        theme: { skyTop: "#112233", skyBot: "#2c5364", hill1: "#1d3540", hill2: "#0f1e26", accent: "#4ea8de", root: 164.81, scale: [0, 2, 3, 5, 7, 8, 10] } // E Aeolian
+      },
+      {
+        id: "demir_siradag",
+        name: "Demir Sıradağ",
+        danger: 13,
+        desc: "Sarp geçitler, eski maden ocakları ve yüksek zirvelerdeki dağ geçidi kuleleri.",
+        theme: { skyTop: "#191c24", skyBot: "#3a404f", hill1: "#262b36", hill2: "#14171f", accent: "#a8b6cc", root: 130.81, scale: [0, 1, 3, 5, 7, 8, 10] } // C Phrygian
+      },
+      {
+        id: "kehribar_vadi",
+        name: "Kehribar Vadi",
+        danger: 9,
+        desc: "Altın yapraklı ormanlar, nehir geçitleri, ticaret yolları ve kadim tapınak kalıntıları.",
+        theme: { skyTop: "#2b1d14", skyBot: "#6b4423", hill1: "#3d2a18", hill2: "#21160d", accent: "#f0b64e", root: 196.00, scale: [0, 2, 4, 5, 7, 9, 10] } // G Mixolydian
+      },
+      {
+        id: "kullu_liman",
+        name: "Küllü Liman",
+        danger: 12,
+        desc: "Volkanik siyah kumsallar, tersaneler, pazar meydanları ve sır saklayan hanlar.",
+        theme: { skyTop: "#1d1417", skyBot: "#4a2525", hill1: "#2a1919", hill2: "#140d0e", accent: "#e56b6f", root: 138.59, scale: [0, 1, 3, 5, 7, 8, 11] } // C# Phrygian/Hijaz feel
+      }
+    ];
+
+    const FATHERS = [
+      { id: "demirci", title: "Demirci Usta Baran", stat: "kuvvet", bonus: 2, akce: 45, item: "Dengeli Çelik Kamçı" },
+      { id: "izci", title: "İzci Rehber Orhan", stat: "atiklik", bonus: 2, akce: 55, item: "Gece Gözlüğü" },
+      { id: "katip", title: "Kervan Kâtibi Halit", stat: "zeka", bonus: 2, akce: 95, item: "Mühürlü Yol Haritası" },
+      { id: "sancaktar", title: "Gazi Sancaktar Yavuz", stat: "kuvvet", bonus: 1, akce: 65, item: "Yıpranmış Sancak" }
+    ];
+
+    const MOTHERS = [
+      { id: "sifaci", title: "Şifacı Leyla", stat: "zeka", bonus: 2, kumanya: 8, item: "Bitki Merhemi" },
+      { id: "binici", title: "Bozkır Binicisi Ayşe", stat: "atiklik", bonus: 2, kumanya: 6, item: "Hafif Yay" },
+      { id: "kalkan_kizi", title: "Kalkan Kızı Gülfem", stat: "kuvvet", bonus: 1, kumanya: 7, item: "Meşe Kalkan" },
+      { id: "arabulucu", title: "Lonca Arabulucusu Nihal", stat: "zeka", bonus: 1, kumanya: 9, item: "Lonca Nişanı" }
+    ];
+
+    const SCENES = [
+      {
+        id: "karakol_gecidi",
+        art: "pass",
+        title: "Çatlak Taş Geçidi",
+        text: "İki kayalığın arasına sıkışmış eski bir karakol kalıntısının önünde duruyorsun. İçeriden hafif bir metal tıkırtısı ve alçak bir konuşma duyuluyor.",
+        options: [
+          {
+            label: "Gölgelerden süzülüp içeridekileri dinle",
+            stat: "atiklik", dc: 11,
+            successText: "Sessiz adımlarla taş duvarın ardına geçtin. Gece baskını planlayan iki yol kesicinin yerini öğrendin.",
+            failText: "Kuru bir çalı çıtırdadı. İçeridekiler tetiğe geçti ve kaçarken bir darbe aldın.",
+            delta: { hp: -6, nam: 6, akce: 25, addItem: "Notlu Pusula" },
+            badDelta: { hp: -16, nam: -2 }
+          },
+          {
+            label: "Açıkça içeri girip durumu üstlen",
+            stat: "kuvvet", dc: 12,
+            successText: "Kararlı duruşun karşısında geri adım attılar ve ellerindeki ganimetin bir kısmını bırakıp çekildiler.",
+            failText: "Sayıca üstün çıktılar; geri çekilirken yaralandın ve bir miktar kumanyan dağıldı.",
+            delta: { hp: -8, nam: 10, onur: 4, akce: 35 },
+            badDelta: { hp: -18, kumanya: -2 }
+          },
+          {
+            label: "Ortak bir geçit anlaşması teklif et",
+            stat: "zeka", dc: 11,
+            successText: "Sözlerinle gerginliği dağıttın; karşılığında güvenli geçiş ve değerli bir bilgi kazandın.",
+            failText: "Sözlerin şüphe uyandırdı; pazarlık bozuldu ve vakit kaybederek bölgeden ayrıldın.",
+            delta: { onur: 5, nam: 5, akce: 20 },
+            badDelta: { hp: -6, kumanya: -1 }
+          }
+        ]
+      },
+      {
+        id: "nehir_gecidi",
+        art: "river",
+        title: "Bulanık Nehrin Kıyısı",
+        text: "Sular normalden hızlı akıyor. Karşı kıyıda yaralı bir kervancı el sallıyor, biraz ileride ise sığ görünen taşlık bir geçit uzanıyor.",
+        options: [
+          {
+            label: "Hızlı akıntıya rağmen karşıya geçip kervancıyı kurtar",
+            stat: "kuvvet", dc: 12,
+            successText: "Güçlü kulaçlarla karşıya ulaştın ve kervancıyı güvenli yere çektin. Minnetle sana değer kazandırdı.",
+            failText: "Akıntı seni sürükledi; kıyıya tutunmayı başarsan da hırpalandın.",
+            delta: { hp: -6, nam: 11, onur: 7, akce: 30 },
+            badDelta: { hp: -17, kumanya: -2 }
+          },
+          {
+            label: "Taşlık geçitte denge kurarak sessizce ilerle",
+            stat: "atiklik", dc: 10,
+            successText: "Kaygan taşların arasında çevikçe sıçrayarak karşı kıyıya kuru ayakla geçtin ve bir kese buldun.",
+            failText: "Ayağın kaydı ve soğuk suya düştün; eşyaların ıslandı ve canın azaldı.",
+            delta: { nam: 5, akce: 25, addItem: "Su Geçirmez Kese" },
+            badDelta: { hp: -12 }
+          },
+          {
+            label: "Akıntı hızını ve kıyı eğimini inceleyip en güvenli hattı bul",
+            stat: "zeka", dc: 10,
+            successText: "Doğru noktayı hesapladın ve hem kendi geçişini kolaylaştırdın hem de kervancıya ip hattı kurdun.",
+            failText: "Hesabın kısa süreli yanıldı; geçerken biraz zaman ve kumanya kaybettin.",
+            delta: { nam: 7, onur: 4, kumanya: 2 },
+            badDelta: { hp: -8, kumanya: -2 }
+          }
+        ]
+      },
+      {
+        id: "eski_han",
+        art: "tavern",
+        title: "Yol Kavşağındaki Kül Hanı",
+        text: "Ateşi yeni canlanmış şöminenin başında farklı bölgelerden gezginler toplanmış. Köşedeki masada kapalı bir sandık ve harita ruloları duruyor.",
+        options: [
+          {
+            label: "Gezginlerle sohbete katılıp dedikoduları topla",
+            stat: "zeka", dc: 10,
+            successText: "Doğru soruları sorarak civardaki gizli bir saklanma noktasını ve karlı bir rotayı öğrendin.",
+            failText: "Yanlış bir konuya değindin; masadaki ortam soğudu ve elin boş kalktın.",
+            delta: { nam: 6, akce: 20, kumanya: 2 },
+            badDelta: { onur: -2 }
+          },
+          {
+            label: "Gözlerden uzak bir köşede kilitli sandığı yokla",
+            stat: "atiklik", dc: 13,
+            successText: "Kimseye sezdirmeden kilidi çözdün ve içindeki değerli eşyayı cebine attın.",
+            failText: "Kilit sesi dikkat çekti; hızlıca uzaklaşırken ufak bir yara aldın.",
+            delta: { akce: 55, nam: 4, onur: -3, addItem: "Sırlı Hançer" },
+            badDelta: { hp: -12, onur: -4 }
+          },
+          {
+            label: "Handa taşkınlık çıkaran kabadayıyı yatıştır",
+            stat: "kuvvet", dc: 11,
+            successText: "Tek bir hamleyle kavgayı bitirdin; hancı sana ücretsiz kumanya ve saygı sundu.",
+            failText: "Kavga büyüdü ve sandalyeler havada uçuştu; birkaç darbe alarak dışarı çıktın.",
+            delta: { hp: -5, nam: 9, onur: 5, kumanya: 3 },
+            badDelta: { hp: -16, nam: -2 }
+          }
+        ]
+      },
+      {
+        id: "kadim_dikilitas",
+        art: "monolith",
+        title: "Rüzgârlı Dikilitaş Meydanı",
+        text: "Çember biçiminde dizilmiş yosunlu taşların ortasında eski yazıtlarla kaplı bir dikilitaş yükseliyor. Çevredeki sis yavaşça yoğunlaşıyor.",
+        options: [
+          {
+            label: "Yazıtların desenini çözüp taş mekanizmayı çalıştır",
+            stat: "zeka", dc: 12,
+            successText: "Sembolleri birbirine bağladın; taşların arasından çıkan gizli bölmeden eski bir yadigâr buldun.",
+            failText: "Yanlış sembolü tetikledin; yerden yükselen sıcak buhar seni geri püskürttü.",
+            delta: { nam: 9, onur: 4, addItem: "Kadim Tılsım" },
+            badDelta: { hp: -14 }
+          },
+          {
+            label: "Sis bastırmadan çevredeki yüksek kayalığa tırman",
+            stat: "atiklik", dc: 11,
+            successText: "Çevik bir tırmanışla zirveye çıktın, yaklaşan tehlikeyi önceden gördün ve avantaj sağladın.",
+            failText: "Kaygan taşta tutunamadın ve düşerken yaralandın.",
+            delta: { nam: 6, kumanya: 2, akce: 15 },
+            badDelta: { hp: -15 }
+          },
+          {
+            label: "Taş bloğu yerinden oynatıp altındakini kontrol et",
+            stat: "kuvvet", dc: 13,
+            successText: "Tüm gücünle yüklenip taşı oynattın; altında saklanmış akçe kesesini çıkardın.",
+            failText: "Taş oynamadı ve omzun zorlandı.",
+            delta: { akce: 60, nam: 8 },
+            badDelta: { hp: -13 }
+          }
+        ]
+      },
+      {
+        id: "gece_kampi",
+        art: "camp",
+        title: "Sönmüş Kervan Kampı",
+        text: "Tepenin ardında yeni terk edilmiş bir kamp alanı buldun. Küller hâlâ ılık, çadırlardan birinin direği devrilmiş ve çevrede nal izleri var.",
+        options: [
+          {
+            label: "İzleri takip edip baskıncıların yönünü çıkar",
+            stat: "atiklik", dc: 11,
+            successText: "Taze izleri okuyarak bırakılmış bir erzak çuvalını ve gizli bir geçişi buldun.",
+            failText: "Yanlış bir patikaya sapıp zaman kaybettin ve çalılar arasında yaralandın.",
+            delta: { kumanya: 3, akce: 20, nam: 5 },
+            badDelta: { hp: -9, kumanya: -1 }
+          },
+          {
+            label: "Devrilen çadırın altındaki ağır sandığı kurtar",
+            stat: "kuvvet", dc: 12,
+            successText: "Kirişi tek başına kaldırıp sağlam bir akçe kesesi ve merhem malzemesi çıkardın.",
+            failText: "Kiriş kayıp omzuna çarptı; eline çok az şey geçti.",
+            delta: { akce: 40, nam: 6 },
+            badDelta: { hp: -14 }
+          },
+          {
+            label: "Kampın dağılımından neler yaşandığını analiz et",
+            stat: "zeka", dc: 10,
+            successText: "Kervanın planlı biçimde yer değiştirdiğini anladın; bıraktıkları şifreli notu çözdün.",
+            failText: "İpuçları çelişkili çıktı, vakit kaybedip yola devam ettin.",
+            delta: { nam: 8, onur: 4, addItem: "Kervan İşareti" },
+            badDelta: { kumanya: -1 }
+          }
+        ]
+      },
+      {
+        id: "sisli_kopru",
+        art: "bridge",
+        title: "Halatlı Uçurum Köprüsü",
+        text: "Derin vadinin üzerinden eski ahşap ve halatlardan yapılmış uzun bir köprü uzanıyor. Karşı tarafta nöbetçi feneri rüzgârda sallanıyor.",
+        options: [
+          {
+            label: "Rüzgârı kollayarak hızlı ve dengeli adımlarla geç",
+            stat: "atiklik", dc: 12,
+            successText: "Sallanan tahtalardan çevikçe sıyrılıp karşıya ulaştın; nöbetçi seni saygıyla selamladı.",
+            failText: "Bir tahta kırıldı, halata tutunarak kurtuldun ama hırpalandın.",
+            delta: { nam: 8, akce: 25 },
+            badDelta: { hp: -15 }
+          },
+          {
+            label: "Halatları kontrol edip köprüyü sağlamlaştırarak geç",
+            stat: "zeka", dc: 11,
+            successText: "Gevşek düğümleri onardın; geçiş ücreti alınmadığı gibi sana bahşiş verildi.",
+            failText: "Rüzgâr sertleşti, düğümü çözemeyip geri dönmek zorunda kaldın.",
+            delta: { onur: 6, akce: 30, nam: 6 },
+            badDelta: { kumanya: -2 }
+          },
+          {
+            label: "Karşıdaki nöbetçiye seslenip erzak karşılığı yardım iste",
+            stat: "kuvvet", dc: 10,
+            successText: "Gür sesin vadide yankılandı; nöbetçi halatı gererek güvenli geçişini sağladı.",
+            failText: "Nöbetçi temkinli davrandı ve geçişte ağır bir bedel ödedin.",
+            delta: { nam: 5, kumanya: 1 },
+            badDelta: { akce: -15 }
+          }
+        ]
+      },
+      {
+        id: "haydut_pususu",
+        art: "battle",
+        title: "Kızıl Sancaklı Pusu",
+        text: "Dar boğazın iki yanından kalkanlı gölgeler belirdi. Başlarındaki kaptan, yolun kapalı olduğunu söyleyip haraç istiyor.",
+        options: [
+          {
+            label: "Doğrudan kaptanın üzerine atılıp saflarını yar",
+            stat: "kuvvet", dc: 13,
+            successText: "Sert hamlenle kaptanı geri püskürttün; adamları dağılıp ganimetlerini bıraktı.",
+            failText: "Kalkan duvarına çarptın; geri çekilirken ağır bir darbe aldın.",
+            delta: { nam: 14, onur: 5, akce: 55, addItem: "Kızıl Pelerin" },
+            badDelta: { hp: -20, akce: -15 }
+          },
+          {
+            label: "Yan kayalıklardan dolaşıp arkadan şaşırt",
+            stat: "atiklik", dc: 12,
+            successText: "Pusuyu kuranları gafil avladın ve çatışmayı hızlıca lehine çevirdin.",
+            failText: "Taş yuvarlandı, yerin açığa çıktı ve ok yağmurundan sıyrılırken yaralandın.",
+            delta: { nam: 10, akce: 40 },
+            badDelta: { hp: -16 }
+          },
+          {
+            label: "Bölge beylerinin adını anarak blöf yap",
+            stat: "zeka", dc: 12,
+            successText: "Kaptan tereddüte düştü ve büyük bir çatışma riskine girmeyip yolu açtı.",
+            failText: "Blöfün tutmadı; öfkelenen kaptan adamlarına hücum emri verdi.",
+            delta: { onur: 4, nam: 9, akce: 25 },
+            badDelta: { hp: -14, nam: -3 }
+          }
+        ]
+      },
+      {
+        id: "liman_iskelesi",
+        art: "port",
+        title: "Fırtına İskelesi",
+        text: "Dalgalar eski ahşap direklere çarpıyor. İskeledeki kaptan, sis dağılmadan açılmak için cesur bir yardımcı veya güvenilir bir göz arıyor.",
+        options: [
+          {
+            label: "Ağır yelken halatlarını çekip yüklemeyi tamamla",
+            stat: "kuvvet", dc: 11,
+            successText: "Kas gücünle işleri hızlandırdın; kaptan sana dolgun bir ücret ve taze kumanya verdi.",
+            failText: "Islak güvertede kayıp halattan elin yandı ve iş yarım kaldı.",
+            delta: { akce: 45, kumanya: 3, nam: 6 },
+            badDelta: { hp: -10 }
+          },
+          {
+            label: "Fener kulesine tırmanıp denizdeki rotayı işaretle",
+            stat: "atiklik", dc: 11,
+            successText: "Sis içinde doğru sinyali vererek kayıp tekneyi kurtardın ve nam kazandın.",
+            failText: "Rüzgâr dengeni bozdu; fener camı kırıldı ve yara aldın.",
+            delta: { nam: 10, onur: 6, akce: 25 },
+            badDelta: { hp: -12 }
+          },
+          {
+            label: "Ticaret defterindeki eksikleri bulup kaptanı uyar",
+            stat: "zeka", dc: 10,
+            successText: "Gizli bir kaçakçılık hesabını yakaladın; kaptan sana değerli bir ödül bıraktı.",
+            failText: "Kayıtları yanlış okudun ve kaptanın güvenini zedeledin.",
+            delta: { akce: 50, onur: 4, addItem: "Kaptan Mühürü" },
+            badDelta: { onur: -3 }
+          }
+        ]
+      }
+    ];
+
+    const TROOP_TEMPLATES = [
+      { id: "mizrakci", name: "Bölge Mızrakçısı", cost: 25, power: 2 },
+      { id: "okcu", name: "Sınır Okçusu", cost: 35, power: 3 },
+      { id: "suvari", name: "Bozkır Süvarisi", cost: 55, power: 5 }
+    ];
+
+    let soundEnabled = true;
+    let musicEnabled = false;
+    let masterVolume = 0.45;
+    let selectedMode = "choice";
+    let audioCtx = null;
+    let musicTimer = null;
+    let droneOsc1 = null;
+    let droneOsc2 = null;
+    let droneGain = null;
+    let game = null;
+
+    function ensureAudio() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === "suspended") audioCtx.resume();
+    }
+
+    function setVolume(val) {
+      masterVolume = Math.max(0, Math.min(1, Number(val) / 100));
+      if (droneGain && audioCtx) {
+        droneGain.gain.setTargetAtTime(musicEnabled ? masterVolume * 0.08 : 0, audioCtx.currentTime, 0.2);
+      }
+    }
+
+    function playTone(freq = 440, duration = 0.14, type = "triangle", volScale = 1) {
+      if (!soundEnabled) return;
+      try {
+        ensureAudio();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.value = freq;
+        const peak = 0.12 * masterVolume * volScale;
+        gain.gain.setValueAtTime(Math.max(0.001, peak), audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0008, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (_) {}
+    }
+
+    function playSfx(kind) {
+      if (!soundEnabled) return;
+      if (kind === "win") {
+        playTone(440, 0.14, "triangle", 1);
+        setTimeout(() => playTone(554, 0.14, "triangle", 1), 90);
+        setTimeout(() => playTone(659, 0.28, "triangle", 1.1), 180);
+      } else if (kind === "fail") {
+        playTone(260, 0.18, "sawtooth", 0.7);
+        setTimeout(() => playTone(196, 0.28, "sawtooth", 0.8), 110);
+      } else if (kind === "click") {
+        playTone(520, 0.06, "sine", 0.5);
+      } else if (kind === "coin") {
+        playTone(880, 0.09, "sine", 0.7);
+        setTimeout(() => playTone(1174, 0.16, "sine", 0.7), 65);
+      } else if (kind === "heal") {
+        playTone(523, 0.12, "sine", 0.7);
+        setTimeout(() => playTone(659, 0.16, "sine", 0.7), 90);
+        setTimeout(() => playTone(784, 0.24, "sine", 0.7), 180);
+      } else if (kind === "sword") {
+        playTone(180, 0.12, "sawtooth", 0.9);
+        setTimeout(() => playTone(95, 0.18, "triangle", 1.1), 50);
+      }
+    }
+
+    function getActiveRegion() {
+      const id = game ? game.regionId : (document.getElementById("startRegion")?.value || REGIONS[0].id);
+      return REGIONS.find(r => r.id === id) || REGIONS[0];
+    }
+
+    function stopMusic() {
+      if (musicTimer) {
+        clearInterval(musicTimer);
+        musicTimer = null;
+      }
+      if (droneGain && audioCtx) {
+        droneGain.gain.setTargetAtTime(0, audioCtx.currentTime, 0.15);
+      }
+      if (droneOsc1) { try { droneOsc1.stop(); } catch (_) {} droneOsc1 = null; }
+      if (droneOsc2) { try { droneOsc2.stop(); } catch (_) {} droneOsc2 = null; }
+      droneGain = null;
+    }
+
+    function startMusicLoop() {
+      stopMusic();
+      if (!musicEnabled) return;
+      ensureAudio();
+
+      const region = getActiveRegion();
+      const root = region.theme.root;
+      const scale = region.theme.scale;
+
+      // Hafif atmosferik drone (kök + beşli)
+      droneGain = audioCtx.createGain();
+      droneGain.gain.value = 0.001;
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = "lowpass";
+      filter.frequency.value = 420;
+      droneGain.connect(filter);
+      filter.connect(audioCtx.destination);
+
+      droneOsc1 = audioCtx.createOscillator();
+      droneOsc1.type = "sawtooth";
+      droneOsc1.frequency.value = root / 2;
+      droneOsc2 = audioCtx.createOscillator();
+      droneOsc2.type = "triangle";
+      droneOsc2.frequency.value = (root / 2) * 1.498; // Beşli
+      droneOsc1.connect(droneGain);
+      droneOsc2.connect(droneGain);
+      droneOsc1.start();
+      droneOsc2.start();
+      droneGain.gain.setTargetAtTime(masterVolume * 0.08, audioCtx.currentTime, 0.6);
+
+      // Prosedürel lavta/arp tınısı
+      let step = 0;
+      musicTimer = setInterval(() => {
+        if (!musicEnabled || !audioCtx) return;
+        const deg = scale[(step === 0 ? 0 : Math.floor(Math.random() * scale.length))];
+        const octave = Math.random() < 0.35 ? 2 : 1;
+        const freq = root * Math.pow(2, deg / 12) * octave;
+
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = "triangle";
+        osc.frequency.value = freq;
+        const peak = masterVolume * 0.11;
+        g.gain.setValueAtTime(0.001, audioCtx.currentTime);
+        g.gain.linearRampToValueAtTime(Math.max(0.002, peak), audioCtx.currentTime + 0.03);
+        g.gain.exponentialRampToValueAtTime(0.0008, audioCtx.currentTime + 1.15);
+        osc.connect(g);
+        g.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 1.2);
+
+        if (step % 4 === 0) {
+          // Hafif davul vurgusu
+          const drum = audioCtx.createOscillator();
+          const dg = audioCtx.createGain();
+          drum.type = "sine";
+          drum.frequency.setValueAtTime(92, audioCtx.currentTime);
+          drum.frequency.exponentialRampToValueAtTime(42, audioCtx.currentTime + 0.22);
+          dg.gain.setValueAtTime(Math.max(0.001, masterVolume * 0.12), audioCtx.currentTime);
+          dg.gain.exponentialRampToValueAtTime(0.0008, audioCtx.currentTime + 0.25);
+          drum.connect(dg);
+          dg.connect(audioCtx.destination);
+          drum.start();
+          drum.stop(audioCtx.currentTime + 0.28);
+        }
+        step++;
+      }, 950);
+    }
+
+    function toggleMusic() {
+      musicEnabled = !musicEnabled;
+      document.getElementById("musicBtn").textContent = `Müzik: ${musicEnabled ? "Açık" : "Kapalı"}`;
+      if (musicEnabled) startMusicLoop();
+      else stopMusic();
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById("soundBtn").textContent = `Efekt: ${soundEnabled ? "Açık" : "Kapalı"}`;
+      if (soundEnabled) playSfx("click");
+    }
+
+    function buildSceneSVG(region, artType = "pass", title = "", subtitle = "") {
+      const t = region.theme;
+      let extra = "";
+
+      if (artType === "river") {
+        extra = `
+          <g class="wave-anim" opacity="0.65">
+            <path d="M0 198 Q40 190 80 198 T160 198 T240 198 T320 198 T400 198 T480 198 T560 198 T640 198 T720 198 T800 198 T880 198 V250 H0 Z" fill="${t.accent}" opacity="0.3"/>
+            <path d="M0 212 Q50 204 100 212 T200 212 T300 212 T400 212 T500 212 T600 212 T700 212 T800 212 V250 H0 Z" fill="#183645" opacity="0.85"/>
+          </g>
+        `;
+      } else if (artType === "tavern" || artType === "camp") {
+        extra = `
+          <path d="M350 185 L380 140 L410 185 Z" fill="#14181f" opacity="0.9"/>
+          <circle cx="380" cy="186" r="24" fill="${t.accent}" class="glow-anim" opacity="0.3"/>
+          <path d="M372 192 Q380 162 388 192 Z" fill="#ff9f43" class="fire-anim"/>
+          <path d="M376 192 Q380 172 384 192 Z" fill="#ffe082" class="fire-anim"/>
+          <circle cx="374" cy="168" r="2" fill="#ffd166" class="ember-1"/>
+          <circle cx="386" cy="172" r="1.8" fill="#ff9f43" class="ember-2"/>
+          <circle cx="380" cy="164" r="1.6" fill="#fff3b0" class="ember-3"/>
+        `;
+      } else if (artType === "monolith") {
+        extra = `
+          <rect x="366" y="78" width="28" height="118" rx="4" fill="#1b222c" stroke="${t.accent}" stroke-opacity="0.45"/>
+          <line x1="380" y1="95" x2="380" y2="165" stroke="${t.accent}" stroke-width="2" class="glow-anim"/>
+          <circle cx="380" cy="128" r="28" fill="${t.accent}" class="glow-anim" opacity="0.22"/>
+          <rect x="315" y="160" width="14" height="32" rx="3" fill="#1b222c"/>
+          <rect x="430" y="156" width="14" height="36" rx="3" fill="#1b222c"/>
+        `;
+      } else if (artType === "battle") {
+        extra = `
+          <rect x="290" y="110" width="4" height="86" fill="#2c3340"/>
+          <path d="M294 112 L340 124 L294 140 Z" fill="#e56b6f" class="banner-anim"/>
+          <rect x="470" y="118" width="4" height="78" fill="#2c3340"/>
+          <path d="M474 120 L516 130 L474 146 Z" fill="${t.accent}" class="banner-anim"/>
+        `;
+      } else if (artType === "bridge") {
+        extra = `
+          <path d="M120 155 Q380 205 640 155" stroke="${t.accent}" stroke-width="3" fill="none" opacity="0.7"/>
+          <path d="M120 140 Q380 185 640 140" stroke="#8f9bb0" stroke-width="1.5" fill="none" opacity="0.6"/>
+          <circle cx="642" cy="136" r="10" fill="${t.accent}" class="glow-anim" opacity="0.65"/>
+        `;
+      } else if (artType === "port") {
+        extra = `
+          <rect x="190" y="140" width="380" height="8" fill="#1b1512"/>
+          <rect x="240" y="148" width="10" height="46" fill="#1b1512"/>
+          <rect x="510" y="148" width="10" height="46" fill="#1b1512"/>
+          <path d="M590 142 L610 142 L606 78 L594 78 Z" fill="#232a35"/>
+          <circle cx="600" cy="76" r="14" fill="${t.accent}" class="glow-anim" opacity="0.75"/>
+          <g class="wave-anim" opacity="0.6">
+            <path d="M0 198 Q40 190 80 198 T160 198 T240 198 T320 198 T400 198 T480 198 T560 198 T640 198 T720 198 T800 198 T880 198 V250 H0 Z" fill="${t.accent}" opacity="0.26"/>
+          </g>
+        `;
+      } else {
+        // pass / default: kale & sancak
+        extra = `
+          <rect x="540" y="110" width="34" height="80" fill="#161b22"/>
+          <rect x="536" y="102" width="42" height="10" fill="#1f2731"/>
+          <rect x="556" y="66" width="3" height="36" fill="#3a4556"/>
+          <path d="M559 68 L594 78 L559 90 Z" fill="${t.accent}" class="banner-anim"/>
+        `;
+      }
+
+      return `
+        <svg viewBox="0 0 760 240" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="${t.skyTop}"/>
+              <stop offset="100%" stop-color="${t.skyBot}"/>
+            </linearGradient>
+          </defs>
+          <rect width="760" height="240" fill="url(#skyGrad)"/>
+          <circle cx="620" cy="56" r="24" fill="${t.accent}" opacity="0.88"/>
+          <circle cx="620" cy="56" r="46" fill="${t.accent}" opacity="0.14" class="glow-anim"/>
+          <circle cx="110" cy="40" r="1.4" fill="#fff" opacity="0.65"/>
+          <circle cx="240" cy="28" r="1.2" fill="#fff" opacity="0.5"/>
+          <circle cx="420" cy="48" r="1.5" fill="#fff" opacity="0.6"/>
+          <path d="M0 165 Q130 95 270 150 T560 128 T760 155 V240 H0 Z" fill="${t.hill1}"/>
+          <path d="M0 185 Q180 140 360 182 T760 170 V240 H0 Z" fill="${t.hill2}"/>
+          <ellipse cx="220" cy="182" rx="180" ry="18" fill="#ffffff" opacity="0.12" class="fog-anim"/>
+          <ellipse cx="540" cy="176" rx="190" ry="16" fill="#ffffff" opacity="0.1" class="fog-anim-slow"/>
+          ${extra}
+        </svg>
+        <div class="scene-overlay">
+          <div>
+            <div class="scene-title">${title}</div>
+            <div class="scene-sub">${subtitle}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function updateSetupPreview() {
+      const region = getActiveRegion();
+      document.getElementById("previewFrame").innerHTML = buildSceneSVG(
+        region,
+        region.id === "tuzlu_kiyi" || region.id === "kullu_liman" ? "port" : "pass",
+        region.name,
+        region.desc
+      );
+      if (musicEnabled) startMusicLoop();
+    }
+
+    function selectMode(mode) {
+      selectedMode = mode;
+      document.getElementById("modeChoiceCard").classList.toggle("active", mode === "choice");
+      document.getElementById("modeOpenCard").classList.toggle("active", mode === "open");
+      playSfx("click");
+    }
+
+    function populateSetupSelectors() {
+      document.getElementById("startRegion").innerHTML = REGIONS.map(r => `<option value="${r.id}">${r.name}</option>`).join("");
+      document.getElementById("fatherSelect").innerHTML = FATHERS.map(f => `<option value="${f.id}">${f.title} (+${f.bonus} ${f.stat.toUpperCase()})</option>`).join("");
+      document.getElementById("motherSelect").innerHTML = MOTHERS.map(m => `<option value="${m.id}">${m.title} (+${m.bonus} ${m.stat.toUpperCase()})</option>`).join("");
+      updateSetupPreview();
+    }
+
+    function pickRandom(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+    function randomizeName() { document.getElementById("charName").value = pickRandom(NAMES); playSfx("click"); }
+
+    function randomizeAllSetup() {
+      randomizeName();
+      selectMode(Math.random() < 0.5 ? "choice" : "open");
+      document.getElementById("startRegion").value = pickRandom(REGIONS).id;
+      document.getElementById("fatherSelect").value = pickRandom(FATHERS).id;
+      document.getElementById("motherSelect").value = pickRandom(MOTHERS).id;
+      updateSetupPreview();
+      playSfx("click");
+    }
+
+    function openSetup() {
+      document.getElementById("gamePanel").classList.add("hidden");
+      document.getElementById("setupPanel").classList.remove("hidden");
+      updateSetupPreview();
+    }
+
+    function resetSave() {
+      localStorage.removeItem(SAVE_KEY);
+      game = null;
+      openSetup();
+      playSfx("fail");
+    }
+
+    function saveGame() {
+      if (game) localStorage.setItem(SAVE_KEY, JSON.stringify(game));
+    }
+
+    function addLog(text) {
+      game.logs.unshift({ turn: game.turn, text });
+      game.logs = game.logs.slice(0, 30);
+    }
+
+    function startGame() {
+      const name = document.getElementById("charName").value.trim() || pickRandom(NAMES);
+      const region = REGIONS.find(r => r.id === document.getElementById("startRegion").value) || REGIONS[0];
+      const father = FATHERS.find(f => f.id === document.getElementById("fatherSelect").value) || FATHERS[0];
+      const mother = MOTHERS.find(m => m.id === document.getElementById("motherSelect").value) || MOTHERS[0];
+
+      const stats = { kuvvet: 3, atiklik: 3, zeka: 3 };
+      stats[father.stat] += father.bonus;
+      stats[mother.stat] += mother.bonus;
+
+      const scene = pickRandom(SCENES);
+      game = {
+        mode: selectedMode,
+        name,
+        regionId: region.id,
+        fatherTitle: father.title,
+        motherTitle: mother.title,
+        turn: 1,
+        hp: 100,
+        maxHp: 100,
+        akce: father.akce,
+        kumanya: mother.kumanya,
+        nam: 5,
+        onur: 5,
+        stats,
+        inventory: [father.item, mother.item],
+        troops: selectedMode === "open" ? [{ id: "mizrakci", name: "Bölge Mızrakçısı", count: 2, power: 2 }] : [],
+        currentSceneId: scene.id,
+        narration: `${name}, baban ${father.title} ve annen ${mother.title} mirasıyla ${region.name} bölgesinde yola çıktı.\n\n${scene.text}`,
+        lastRoll: null,
+        logs: []
+      };
+
+      addLog(`Macera "${name}" adıyla ve ${game.mode === "choice" ? "Sadece Seçim" : "Açık Dünya"} modunda başladı.`);
+      saveGame();
+      renderGame();
+      playSfx("win");
+      if (musicEnabled) startMusicLoop();
+    }
+
+    function getStatMod(statName) { return Math.floor((game.stats[statName] || 3) / 2); }
+
+    function rollD20(statName, dc) {
+      const d20 = Math.floor(Math.random() * 20) + 1;
+      const mod = getStatMod(statName);
+      const total = d20 + mod;
+      return { d20, mod, total, dc, statName, success: total >= dc };
+    }
+
+    function applyDeltas(delta = {}) {
+      if (delta.hp) game.hp = Math.max(0, Math.min(game.maxHp, game.hp + delta.hp));
+      if (delta.akce) game.akce = Math.max(0, game.akce + delta.akce);
+      if (delta.kumanya) game.kumanya = Math.max(0, game.kumanya + delta.kumanya);
+      if (delta.nam) game.nam = Math.max(0, game.nam + delta.nam);
+      if (delta.onur) game.onur += delta.onur;
+      if (delta.addItem && !game.inventory.includes(delta.addItem)) game.inventory.push(delta.addItem);
+    }
+
+    function advanceTurn(outcomeText, rollInfo = null) {
+      game.turn += 1;
+      game.lastRoll = rollInfo;
+
+      if (game.mode === "open" && game.turn % 2 === 0) {
+        if (game.kumanya > 0) game.kumanya -= 1;
+        else {
+          game.hp = Math.max(0, game.hp - 7);
+          outcomeText += "\n\nKumanyan tükendiği için bölük açlıkla sınandı (-7 Can).";
+        }
+      }
+
+      if (game.hp <= 0) {
+        game.hp = 0;
+        game.narration = `${outcomeText}\n\n${game.name} ağır yaralar alarak yere düştü. Yeni bir macera başlatabilirsin.`;
+        addLog("Can tükendi. Yeni macera bekleniyor.");
+        saveGame();
+        renderGame();
+        playSfx("fail");
+        return;
+      }
+
+      const nextScene = pickRandom(SCENES);
+      game.currentSceneId = nextScene.id;
+      game.narration = `${outcomeText}\n\n--- ${nextScene.title} ---\n${nextScene.text}`;
+      addLog(outcomeText.split("\n")[0]);
+      saveGame();
+      renderGame();
+      if (rollInfo) playSfx(rollInfo.success ? "win" : "fail");
+      else playSfx("click");
+    }
+
+    function chooseOption(idx) {
+      if (!game || game.hp <= 0) return;
+      const scene = SCENES.find(s => s.id === game.currentSceneId) || SCENES[0];
+      const opt = scene.options[idx];
+      if (!opt) return;
+
+      const roll = rollD20(opt.stat, opt.dc);
+      if (roll.success) {
+        applyDeltas(opt.delta);
+        advanceTurn(opt.successText, roll);
+      } else {
+        applyDeltas(opt.badDelta);
+        advanceTurn(opt.failText, roll);
+      }
+    }
+
+    function submitCustomAction() {
+      if (!game || game.hp <= 0) return;
+      const input = document.getElementById("customAction");
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = "";
+
+      const lower = text.toLocaleLowerCase("tr");
+      let stat = "zeka";
+      if (/saldır|kılıç|vur|kır|it|çek|savaş|zorla|kalkan/.test(lower)) stat = "kuvvet";
+      else if (/gizlen|sız|kaç|atla|tırman|hızlı|savuş|izle|pusu/.test(lower)) stat = "atiklik";
+
+      const region = getActiveRegion();
+      const dc = Math.min(16, Math.max(9, region.danger));
+      const roll = rollD20(stat, dc);
+
+      if (roll.success) {
+        const gainedAkce = 15 + Math.floor(Math.random() * 25);
+        applyDeltas({ nam: 6, onur: 2, akce: gainedAkce, kumanya: game.mode === "open" ? 1 : 0 });
+        advanceTurn(`"${text}" hamlen başarıyla sonuçlandı. ${gainedAkce} Akçe ve Nam kazandın.`, roll);
+      } else {
+        const lostHp = 8 + Math.floor(Math.random() * 8);
+        applyDeltas({ hp: -lostHp, nam: -1 });
+        advanceTurn(`"${text}" hamlesi beklediğin gibi gitmedi (-${lostHp} Can).`, roll);
+      }
+    }
+
+    function travelTo(regionId) {
+      if (!game || game.mode !== "open" || game.hp <= 0 || game.regionId === regionId) return;
+      const target = REGIONS.find(r => r.id === regionId);
+      if (!target) return;
+
+      game.regionId = target.id;
+      game.turn += 1;
+      if (game.kumanya > 0) game.kumanya -= 1;
+      else game.hp = Math.max(0, game.hp - 6);
+
+      const nextScene = pickRandom(SCENES);
+      game.currentSceneId = nextScene.id;
+      game.lastRoll = null;
+      game.narration = `${target.name} bölgesine ulaştın. ${target.desc}\n\n--- ${nextScene.title} ---\n${nextScene.text}`;
+      addLog(`${target.name} bölgesine yolculuk yapıldı.`);
+      saveGame();
+      renderGame();
+      playSfx("click");
+      if (musicEnabled) startMusicLoop();
+    }
+
+    function recruitTroop(troopId) {
+      if (!game || game.mode !== "open" || game.hp <= 0) return;
+      const tpl = TROOP_TEMPLATES.find(t => t.id === troopId);
+      if (!tpl || game.akce < tpl.cost) return;
+
+      game.akce -= tpl.cost;
+      const existing = game.troops.find(t => t.id === tpl.id);
+      if (existing) existing.count += 1;
+      else game.troops.push({ id: tpl.id, name: tpl.name, count: 1, power: tpl.power });
+
+      addLog(`Bölüğe 1 adet ${tpl.name} katıldı (-${tpl.cost} Akçe).`);
+      saveGame();
+      renderGame();
+      playSfx("coin");
+    }
+
+    function startSkirmish() {
+      if (!game || game.mode !== "open" || game.hp <= 0) return;
+      const region = getActiveRegion();
+      const troopPower = game.troops.reduce((sum, t) => sum + t.count * t.power, 0);
+      const d20 = Math.floor(Math.random() * 20) + 1;
+      const total = d20 + Math.floor(troopPower / 2) + getStatMod("kuvvet");
+      const dc = region.danger + 4;
+      const success = total >= dc;
+      const roll = { d20, mod: total - d20, total, dc, statName: "bölük", success };
+
+      playSfx("sword");
+      if (success) {
+        const loot = 35 + region.danger * 4;
+        applyDeltas({ akce: loot, nam: 12, onur: 3, kumanya: 2 });
+        advanceTurn(`${region.name} yakınlarındaki haydut müfrezesini dağıttın! Ganimet: +${loot} Akçe, +2 Kumanya, +12 Nam.`, roll);
+      } else {
+        const lostHp = 14 + Math.floor(Math.random() * 8);
+        applyDeltas({ hp: -lostHp, nam: -2 });
+        let lostTroopMsg = "";
+        if (game.troops.length > 0 && Math.random() < 0.45) {
+          game.troops[0].count -= 1;
+          lostTroopMsg = ` 1 ${game.troops[0].name} kaybedildi.`;
+          if (game.troops[0].count <= 0) game.troops.shift();
+        }
+        advanceTurn(`Bölük çatışmasında düşman direnci ağır bastı (-${lostHp} Can).${lostTroopMsg}`, roll);
+      }
+    }
+
+    function useHerb() {
+      if (!game || game.hp <= 0 || game.hp >= game.maxHp) return;
+      if (game.inventory.includes("Bitki Merhemi")) {
+        game.hp = Math.min(game.maxHp, game.hp + 25);
+        addLog("Bitki Merhemi kullanılarak +25 Can yenilendi.");
+      } else if (game.kumanya > 0) {
+        game.kumanya -= 1;
+        game.hp = Math.min(game.maxHp, game.hp + 12);
+        addLog("Kumanya tüketilerek +12 Can yenilendi.");
+      } else return;
+
+      saveGame();
+      renderGame();
+      playSfx("heal");
+    }
+
+    function renderGame() {
+      if (!game) return;
+      document.getElementById("setupPanel").classList.add("hidden");
+      document.getElementById("gamePanel").classList.remove("hidden");
+
+      const region = getActiveRegion();
+      const scene = SCENES.find(s => s.id === game.currentSceneId) || SCENES[0];
+      const troopPower = game.troops.reduce((sum, t) => sum + t.count * t.power, 0);
+      const hpPct = Math.round((game.hp / game.maxHp) * 100);
+
+      document.getElementById("statsBar").innerHTML = `
+        <div class="stat-box">
+          <div class="stat-label">Can</div>
+          <div class="stat-val">${game.hp} / ${game.maxHp}</div>
+          <div class="hp-track"><div class="hp-fill" style="width:${hpPct}%"></div></div>
+        </div>
+        <div class="stat-box"><div class="stat-label">Akçe</div><div class="stat-val">${game.akce}</div></div>
+        <div class="stat-box"><div class="stat-label">Kumanya</div><div class="stat-val">${game.kumanya}</div></div>
+        <div class="stat-box"><div class="stat-label">Nam / Onur</div><div class="stat-val">${game.nam} / ${game.onur}</div></div>
+        <div class="stat-box"><div class="stat-label">Kuv / Ati / Zek</div><div class="stat-val">${game.stats.kuvvet} / ${game.stats.atiklik} / ${game.stats.zeka}</div></div>
+      `;
+
+      const badges = [
+        `Karakter: ${game.name}`,
+        `Mod: ${game.mode === "choice" ? "Sadece Seçim" : "Açık Dünya"}`,
+        `Bölge: ${region.name} (Zorluk ${region.danger})`,
+        `Tur: ${game.turn}`
+      ];
+      if (game.mode === "open") badges.push(`Bölük Gücü: ${troopPower}`);
+      document.getElementById("metaLine").innerHTML = badges.map(b => `<span class="badge">${b}</span>`).join("");
+
+      document.getElementById("sceneFrame").innerHTML = buildSceneSVG(region, scene.art, scene.title, `${region.name} · Tur ${game.turn}`);
+
+      const rollBanner = document.getElementById("rollBanner");
+      if (game.lastRoll) {
+        const r = game.lastRoll;
+        const sign = r.mod >= 0 ? `+${r.mod}` : `${r.mod}`;
+        rollBanner.className = `roll-banner show ${r.success ? "roll-ok" : "roll-fail"}`;
+        rollBanner.innerHTML = `
+          <div class="die-chip">${r.d20}</div>
+          <div>
+            <strong>${r.success ? "BAŞARILI" : "BAŞARISIZ"}</strong> —
+            ${r.statName.toUpperCase()} (${sign}) ile toplam <strong>${r.total}</strong> / Zorluk ${r.dc}
+          </div>
+        `;
+      } else {
+        rollBanner.className = "roll-banner";
+        rollBanner.innerHTML = "";
+      }
+
+      document.getElementById("narration").textContent = game.narration;
+
+      const choicesEl = document.getElementById("choices");
+      if (game.hp <= 0) {
+        choicesEl.innerHTML = `<button type="button" class="primary" onclick="openSetup()">Yeni Karakter ile Başla</button>`;
+      } else {
+        choicesEl.innerHTML = scene.options.map((opt, idx) => {
+          const mod = getStatMod(opt.stat);
+          const modStr = mod >= 0 ? `+${mod}` : `${mod}`;
+          return `
+            <button type="button" class="choice-btn" onclick="chooseOption(${idx})">
+              <span>${opt.label}</span>
+              <span class="choice-tag">${opt.stat.toUpperCase()} ${modStr} · Zorluk ${opt.dc}</span>
+            </button>
+          `;
+        }).join("");
+      }
+
+      const openPanel = document.getElementById("openWorldPanel");
+      if (game.mode === "open") {
+        openPanel.classList.remove("hidden");
+        document.getElementById("skirmishBtn").disabled = game.hp <= 0;
+
+        document.getElementById("travelList").innerHTML = REGIONS.map(r => {
+          const isHere = r.id === game.regionId;
+          return `
+            <li>
+              <span>${r.name} <small style="color:var(--muted)">(Zorluk ${r.danger})</small></span>
+              <button type="button" class="small-btn" ${isHere || game.hp <= 0 ? "disabled" : ""} onclick="travelTo('${r.id}')">
+                ${isHere ? "Buradasın" : "Git"}
+              </button>
+            </li>
+          `;
+        }).join("");
+
+        document.getElementById("troopList").innerHTML = TROOP_TEMPLATES.map(t => {
+          const owned = game.troops.find(x => x.id === t.id)?.count || 0;
+          const canAfford = game.akce >= t.cost && game.hp > 0;
+          return `
+            <li>
+              <span>${t.name} <strong>(${owned})</strong> <small style="color:var(--muted)">· ${t.cost} Akçe</small></span>
+              <button type="button" class="small-btn" ${canAfford ? "" : "disabled"} onclick="recruitTroop('${t.id}')">Al</button>
+            </li>
+          `;
+        }).join("");
+
+        const canHeal = game.hp > 0 && game.hp < game.maxHp && (game.inventory.includes("Bitki Merhemi") || game.kumanya > 0);
+        const itemsText = game.inventory.length ? game.inventory.join(", ") : "Boş";
+        document.getElementById("invList").innerHTML = `
+          <li><span>Eşyalar: ${itemsText}</span></li>
+          <li>
+            <span>İyileşme</span>
+            <button type="button" class="small-btn" ${canHeal ? "" : "disabled"} onclick="useHerb()">
+              ${game.inventory.includes("Bitki Merhemi") ? "Merhem (+25)" : "Kumanya (+12)"}
+            </button>
+          </li>
+        `;
+      } else {
+        openPanel.classList.add("hidden");
+      }
+
+      document.getElementById("logList").innerHTML = game.logs.length
+        ? game.logs.map(l => `<div class="log-entry"><strong>T${l.turn}:</strong> ${l.text}</div>`).join("")
+        : `<div class="log-entry">Henüz kayıtlı olay yok.</div>`;
+    }
+
+    function init() {
+      populateSetupSelectors();
+      randomizeName();
+      try {
+        const raw = localStorage.getItem(SAVE_KEY);
+        if (raw) {
+          game = JSON.parse(raw);
+          if (game && game.name) {
+            renderGame();
+            return;
+          }
+        }
+      } catch (_) {}
+    }
+
+    init();
+  </script>
+</body>
+</html>
