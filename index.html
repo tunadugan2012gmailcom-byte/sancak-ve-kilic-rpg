@@ -6,14 +6,14 @@
   <title>Sancak ve Kılıç: Özgün Diyâr</title>
   <style>
     :root {
-      --bg: #0f1216;
-      --panel: #181d24;
-      --panel-2: #202731;
-      --border: #2f3846;
-      --text: #eef2f7;
+      --bg: #0d1015;
+      --panel: #161b23;
+      --panel-2: #1e2530;
+      --border: #2c3545;
+      --text: #f1f5f9;
       --muted: #9aa6b8;
-      --accent: #e0a94c;
-      --accent-2: #4ea8de;
+      --accent: #e5b052;
+      --accent-2: #56b2e8;
       --ok: #4cc38a;
       --warn: #e56b6f;
     }
@@ -24,8 +24,8 @@
       margin: 0;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background:
-        radial-gradient(circle at top right, rgba(224, 169, 76, 0.09), transparent 45%),
-        radial-gradient(circle at bottom left, rgba(78, 168, 222, 0.08), transparent 45%),
+        radial-gradient(circle at 85% 5%, rgba(229, 176, 82, 0.11), transparent 42%),
+        radial-gradient(circle at 10% 95%, rgba(86, 178, 232, 0.09), transparent 42%),
         var(--bg);
       color: var(--text);
       line-height: 1.55;
@@ -33,7 +33,7 @@
     }
 
     .wrap {
-      max-width: 1000px;
+      max-width: 1020px;
       margin: 0 auto;
       padding: 1.2rem 1rem 3rem;
     }
@@ -51,7 +51,7 @@
 
     header h1 {
       margin: 0;
-      font-size: 1.45rem;
+      font-size: 1.5rem;
       letter-spacing: 0.4px;
       color: var(--accent);
     }
@@ -77,7 +77,7 @@
       color: var(--muted);
       background: var(--panel);
       border: 1px solid var(--border);
-      padding: 0.32rem 0.6rem;
+      padding: 0.34rem 0.65rem;
       border-radius: 8px;
     }
 
@@ -88,23 +88,23 @@
     }
 
     .panel {
-      background: var(--panel);
+      background: linear-gradient(180deg, rgba(255,255,255,0.015), rgba(0,0,0,0.08)), var(--panel);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.1rem;
+      border-radius: 14px;
+      padding: 1.15rem;
       margin-bottom: 1rem;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
     }
 
     .scene-frame {
       position: relative;
       width: 100%;
-      aspect-ratio: 16 / 6.2;
-      border-radius: 10px;
+      aspect-ratio: 16 / 6;
+      border-radius: 11px;
       overflow: hidden;
       border: 1px solid var(--border);
-      background: #0c0f14;
-      margin-bottom: 0.9rem;
+      background: #0b0e13;
+      margin-bottom: 0.95rem;
     }
 
     .scene-frame svg {
@@ -118,26 +118,155 @@
       left: 0;
       right: 0;
       bottom: 0;
-      padding: 0.7rem 0.95rem;
-      background: linear-gradient(transparent, rgba(10, 12, 16, 0.88));
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 0.5rem;
+      padding: 0.75rem 1rem;
+      background: linear-gradient(transparent, rgba(9, 11, 15, 0.92));
       pointer-events: none;
     }
 
     .scene-title {
       font-weight: 700;
-      font-size: 1.05rem;
+      font-size: 1.08rem;
       color: #fff;
-      text-shadow: 0 2px 6px rgba(0,0,0,0.8);
+      text-shadow: 0 2px 6px rgba(0,0,0,0.85);
     }
 
     .scene-sub {
+      font-size: 0.82rem;
+      color: #d8e0ec;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.85);
+    }
+
+    /* Portre Kartları */
+    .parents-preview {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.85rem;
+      margin-top: 0.9rem;
+    }
+
+    .portrait-card {
+      display: flex;
+      gap: 0.85rem;
+      align-items: center;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 0.7rem 0.85rem;
+    }
+
+    .portrait-box {
+      width: 72px;
+      height: 72px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.12);
+      flex-shrink: 0;
+      background: #10151d;
+    }
+
+    .portrait-box svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .portrait-role {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .portrait-name {
+      font-weight: 700;
+      font-size: 0.98rem;
+      margin: 0.1rem 0;
+    }
+
+    .portrait-perk {
       font-size: 0.8rem;
-      color: #d7dee9;
-      text-shadow: 0 1px 4px rgba(0,0,0,0.8);
+      color: var(--muted);
+    }
+
+    .encounter-card {
+      display: flex;
+      gap: 0.9rem;
+      align-items: center;
+      background: rgba(255,255,255,0.025);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 0.75rem 0.9rem;
+      margin-bottom: 0.95rem;
+    }
+
+    .encounter-box {
+      width: 84px;
+      height: 84px;
+      border-radius: 11px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.14);
+      flex-shrink: 0;
+      background: #10151d;
+    }
+
+    .encounter-box svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .encounter-tag {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--accent-2);
+      font-weight: 700;
+    }
+
+    .encounter-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+      margin: 0.12rem 0 0.2rem;
+    }
+
+    .encounter-desc {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .lineage-strip {
+      display: flex;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      margin-top: 0.8rem;
+    }
+
+    .lineage-pill {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.25rem 0.75rem 0.25rem 0.28rem;
+      font-size: 0.82rem;
+    }
+
+    .lineage-pill .mini-ava {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.15);
+      flex-shrink: 0;
+    }
+
+    .lineage-pill svg {
+      width: 100%;
+      height: 100%;
+      display: block;
     }
 
     /* SVG Animasyonları */
@@ -148,18 +277,18 @@
     }
     @keyframes flicker {
       0%, 100% { transform: scaleY(1); opacity: 0.92; }
-      50% { transform: scaleY(1.12); opacity: 1; }
+      50% { transform: scaleY(1.14); opacity: 1; }
     }
     @keyframes pulseGlow {
       0%, 100% { opacity: 0.35; }
-      50% { opacity: 0.8; }
+      50% { opacity: 0.82; }
     }
     @keyframes waveMove {
       0% { transform: translateX(0); }
       100% { transform: translateX(-40px); }
     }
     @keyframes riseEmber {
-      0% { transform: translateY(0); opacity: 0.9; }
+      0% { transform: translateY(0); opacity: 0.92; }
       100% { transform: translateY(-48px); opacity: 0; }
     }
     @keyframes bannerWave {
@@ -202,8 +331,8 @@
     .mode-card:hover { border-color: var(--accent); transform: translateY(-1px); }
     .mode-card.active {
       border-color: var(--accent);
-      background: rgba(224, 169, 76, 0.12);
-      box-shadow: inset 0 0 0 1px rgba(224, 169, 76, 0.35);
+      background: rgba(229, 176, 82, 0.13);
+      box-shadow: inset 0 0 0 1px rgba(229, 176, 82, 0.35);
     }
 
     .mode-title { font-weight: 700; color: var(--accent); margin-bottom: 0.3rem; }
@@ -244,7 +373,7 @@
     button:disabled { opacity: 0.45; cursor: not-allowed; }
 
     button.primary { background: var(--accent); color: #141619; border-color: var(--accent); }
-    button.primary:hover:not(:disabled) { background: #ebb65e; }
+    button.primary:hover:not(:disabled) { background: #f0bf65; }
     button.danger { background: rgba(229, 107, 111, 0.16); color: #ff9c9f; border-color: rgba(229, 107, 111, 0.4); }
     button.danger:hover:not(:disabled) { background: rgba(229, 107, 111, 0.28); }
     button.ghost { background: transparent; }
@@ -284,7 +413,7 @@
 
     .hp-fill {
       height: 100%;
-      background: linear-gradient(90deg, #e56b6f, #e0a94c, #4cc38a);
+      background: linear-gradient(90deg, #e56b6f, #e5b052, #4cc38a);
       transition: width 0.3s ease;
     }
 
@@ -366,9 +495,9 @@
       font-size: 0.76rem;
       padding: 0.2rem 0.55rem;
       border-radius: 6px;
-      background: rgba(78, 168, 222, 0.14);
+      background: rgba(86, 178, 232, 0.14);
       color: var(--accent-2);
-      border: 1px solid rgba(78, 168, 222, 0.3);
+      border: 1px solid rgba(86, 178, 232, 0.3);
       white-space: nowrap;
     }
 
@@ -437,7 +566,7 @@
     <header>
       <div>
         <h1>Sancak ve Kılıç: Özgün Diyâr</h1>
-        <p>Animasyonlu sahne görselleri, dinamik müzik motoru ve d20 seçimli macera</p>
+        <p>Animasyonlu sahneler, anne-baba ve karşılaşma portreleri, dinamik müzik ve d20 macera</p>
       </div>
       <div class="top-actions">
         <button type="button" class="ghost" onclick="toggleMusic()" id="musicBtn">Müzik: Kapalı</button>
@@ -471,7 +600,7 @@
         </div>
       </div>
 
-      <h2 style="margin: 1rem 0 0.75rem; font-size: 1.12rem;">2. Karakterini Kur</h2>
+      <h2 style="margin: 1rem 0 0.75rem; font-size: 1.12rem;">2. Karakterini ve Soyunu Kur</h2>
       <div class="grid-2">
         <div>
           <label for="charName">Karakter Adı</label>
@@ -488,14 +617,16 @@
 
         <div>
           <label for="fatherSelect">Baba Geçmişi</label>
-          <select id="fatherSelect"></select>
+          <select id="fatherSelect" onchange="updateParentsPreview()"></select>
         </div>
 
         <div>
           <label for="motherSelect">Anne Geçmişi</label>
-          <select id="motherSelect"></select>
+          <select id="motherSelect" onchange="updateParentsPreview()"></select>
         </div>
       </div>
+
+      <div class="parents-preview" id="parentsPreview"></div>
 
       <div style="display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 1.1rem;">
         <button type="button" onclick="randomizeAllSetup()">Tamamen Rastgele Kur</button>
@@ -507,11 +638,13 @@
     <section id="gamePanel" class="hidden">
       <div class="panel">
         <div class="stats-bar" id="statsBar"></div>
+        <div class="lineage-strip" id="lineageStrip"></div>
         <div class="meta-line" id="metaLine"></div>
       </div>
 
       <div class="panel">
         <div class="scene-frame" id="sceneFrame"></div>
+        <div class="encounter-card" id="encounterCard"></div>
         <div id="rollBanner" class="roll-banner"></div>
         <div id="narration" class="narration"></div>
         <div id="choices" class="choices"></div>
@@ -562,7 +695,7 @@
   </div>
 
   <script>
-    const SAVE_KEY = "sancak_ve_kilic_ozgun_diyar_v2";
+    const SAVE_KEY = "sancak_ve_kilic_ozgun_diyar_v3";
 
     const NAMES = [
       "Kaan", "Alara", "Bora", "Defne", "Emir", "Ece", "Aras", "Selin",
@@ -575,56 +708,62 @@
         name: "Sisli Bozkır",
         danger: 10,
         desc: "Sabahları alçak sisle örtülen geniş otlaklar, kadim höyükler ve göçebe karakolları.",
-        theme: { skyTop: "#1a2634", skyBot: "#485a6a", hill1: "#25313a", hill2: "#161d24", accent: "#e0a94c", root: 146.83, scale: [0, 2, 3, 5, 7, 9, 10] } // D Dorian
+        theme: { skyTop: "#1a2634", skyBot: "#485a6a", hill1: "#25313a", hill2: "#161d24", accent: "#e5b052", root: 146.83, scale: [0, 2, 3, 5, 7, 9, 10] }
       },
       {
         id: "tuzlu_kiyi",
         name: "Tuzlu Kıyı",
         danger: 11,
         desc: "Rüzgârlı kayalık koylar, batık tekne iskeleleri ve fırtına gemicilerinin uğrak yerleri.",
-        theme: { skyTop: "#112233", skyBot: "#2c5364", hill1: "#1d3540", hill2: "#0f1e26", accent: "#4ea8de", root: 164.81, scale: [0, 2, 3, 5, 7, 8, 10] } // E Aeolian
+        theme: { skyTop: "#112233", skyBot: "#2c5364", hill1: "#1d3540", hill2: "#0f1e26", accent: "#56b2e8", root: 164.81, scale: [0, 2, 3, 5, 7, 8, 10] }
       },
       {
         id: "demir_siradag",
         name: "Demir Sıradağ",
         danger: 13,
         desc: "Sarp geçitler, eski maden ocakları ve yüksek zirvelerdeki dağ geçidi kuleleri.",
-        theme: { skyTop: "#191c24", skyBot: "#3a404f", hill1: "#262b36", hill2: "#14171f", accent: "#a8b6cc", root: 130.81, scale: [0, 1, 3, 5, 7, 8, 10] } // C Phrygian
+        theme: { skyTop: "#191c24", skyBot: "#3a404f", hill1: "#262b36", hill2: "#14171f", accent: "#a8b6cc", root: 130.81, scale: [0, 1, 3, 5, 7, 8, 10] }
       },
       {
         id: "kehribar_vadi",
         name: "Kehribar Vadi",
         danger: 9,
         desc: "Altın yapraklı ormanlar, nehir geçitleri, ticaret yolları ve kadim tapınak kalıntıları.",
-        theme: { skyTop: "#2b1d14", skyBot: "#6b4423", hill1: "#3d2a18", hill2: "#21160d", accent: "#f0b64e", root: 196.00, scale: [0, 2, 4, 5, 7, 9, 10] } // G Mixolydian
+        theme: { skyTop: "#2b1d14", skyBot: "#6b4423", hill1: "#3d2a18", hill2: "#21160d", accent: "#f0b64e", root: 196.00, scale: [0, 2, 4, 5, 7, 9, 10] }
       },
       {
         id: "kullu_liman",
         name: "Küllü Liman",
         danger: 12,
         desc: "Volkanik siyah kumsallar, tersaneler, pazar meydanları ve sır saklayan hanlar.",
-        theme: { skyTop: "#1d1417", skyBot: "#4a2525", hill1: "#2a1919", hill2: "#140d0e", accent: "#e56b6f", root: 138.59, scale: [0, 1, 3, 5, 7, 8, 11] } // C# Phrygian/Hijaz feel
+        theme: { skyTop: "#1d1417", skyBot: "#4a2525", hill1: "#2a1919", hill2: "#140d0e", accent: "#e56b6f", root: 138.59, scale: [0, 1, 3, 5, 7, 8, 11] }
       }
     ];
 
     const FATHERS = [
-      { id: "demirci", title: "Demirci Usta Baran", stat: "kuvvet", bonus: 2, akce: 45, item: "Dengeli Çelik Kamçı" },
-      { id: "izci", title: "İzci Rehber Orhan", stat: "atiklik", bonus: 2, akce: 55, item: "Gece Gözlüğü" },
-      { id: "katip", title: "Kervan Kâtibi Halit", stat: "zeka", bonus: 2, akce: 95, item: "Mühürlü Yol Haritası" },
-      { id: "sancaktar", title: "Gazi Sancaktar Yavuz", stat: "kuvvet", bonus: 1, akce: 65, item: "Yıpranmış Sancak" }
+      { id: "demirci", title: "Demirci Usta Baran", stat: "kuvvet", bonus: 2, akce: 45, item: "Dengeli Çelik Kamçı", perk: "+2 Kuvvet · 45 Akçe · Çelik Kamçı", visual: "smith", hair: "#3b2f2f", cloak: "#8b4513" },
+      { id: "izci", title: "İzci Rehber Orhan", stat: "atiklik", bonus: 2, akce: 55, item: "Gece Gözlüğü", perk: "+2 Atiklik · 55 Akçe · Gece Gözlüğü", visual: "ranger", hair: "#4a3b2c", cloak: "#2f5d46" },
+      { id: "katip", title: "Kervan Kâtibi Halit", stat: "zeka", bonus: 2, akce: 95, item: "Mühürlü Yol Haritası", perk: "+2 Zeka · 95 Akçe · Yol Haritası", visual: "scribe", hair: "#6b7280", cloak: "#3b5998" },
+      { id: "sancaktar", title: "Gazi Sancaktar Yavuz", stat: "kuvvet", bonus: 1, akce: 65, item: "Yıpranmış Sancak", perk: "+1 Kuvvet · 65 Akçe · Sancak", visual: "bannerman", hair: "#4b5563", cloak: "#9b2c2c" }
     ];
 
     const MOTHERS = [
-      { id: "sifaci", title: "Şifacı Leyla", stat: "zeka", bonus: 2, kumanya: 8, item: "Bitki Merhemi" },
-      { id: "binici", title: "Bozkır Binicisi Ayşe", stat: "atiklik", bonus: 2, kumanya: 6, item: "Hafif Yay" },
-      { id: "kalkan_kizi", title: "Kalkan Kızı Gülfem", stat: "kuvvet", bonus: 1, kumanya: 7, item: "Meşe Kalkan" },
-      { id: "arabulucu", title: "Lonca Arabulucusu Nihal", stat: "zeka", bonus: 1, kumanya: 9, item: "Lonca Nişanı" }
+      { id: "sifaci", title: "Şifacı Leyla", stat: "zeka", bonus: 2, kumanya: 8, item: "Bitki Merhemi", perk: "+2 Zeka · 8 Kumanya · Bitki Merhemi", visual: "healer", hair: "#5c3a21", cloak: "#2e7d6b" },
+      { id: "binici", title: "Bozkır Binicisi Ayşe", stat: "atiklik", bonus: 2, kumanya: 6, item: "Hafif Yay", perk: "+2 Atiklik · 6 Kumanya · Hafif Yay", visual: "rider", hair: "#2b2118", cloak: "#b45309" },
+      { id: "kalkan_kizi", title: "Kalkan Kızı Gülfem", stat: "kuvvet", bonus: 1, kumanya: 7, item: "Meşe Kalkan", perk: "+1 Kuvvet · 7 Kumanya · Meşe Kalkan", visual: "shieldmaiden", hair: "#4a2511", cloak: "#7c2d12" },
+      { id: "arabulucu", title: "Lonca Arabulucusu Nihal", stat: "zeka", bonus: 1, kumanya: 9, item: "Lonca Nişanı", perk: "+1 Zeka · 9 Kumanya · Lonca Nişanı", visual: "envoy", hair: "#3f2e21", cloak: "#4c51bf" }
     ];
 
     const SCENES = [
       {
         id: "karakol_gecidi",
         art: "pass",
+        encounter: {
+          tag: "Karşılaşma · Gizli Görev",
+          name: "Gölgelerdeki Yol Kesiciler",
+          desc: "Kırık karakol duvarının ardında kılıç bileyleyen iki tetikçi ve gece baskını planları.",
+          visual: "raiders"
+        },
         title: "Çatlak Taş Geçidi",
         text: "İki kayalığın arasına sıkışmış eski bir karakol kalıntısının önünde duruyorsun. İçeriden hafif bir metal tıkırtısı ve alçak bir konuşma duyuluyor.",
         options: [
@@ -657,6 +796,12 @@
       {
         id: "nehir_gecidi",
         art: "river",
+        encounter: {
+          tag: "Karşılaşma · Yardım Çağrısı",
+          name: "Yaralı Kervancı",
+          desc: "Hızlı akıntının karşı kıyısında sıkışmış, yükü yarıda kalmış deneyimli bir tüccar.",
+          visual: "merchant"
+        },
         title: "Bulanık Nehrin Kıyısı",
         text: "Sular normalden hızlı akıyor. Karşı kıyıda yaralı bir kervancı el sallıyor, biraz ileride ise sığ görünen taşlık bir geçit uzanıyor.",
         options: [
@@ -689,6 +834,12 @@
       {
         id: "eski_han",
         art: "tavern",
+        encounter: {
+          tag: "Karşılaşma · Han Meclisi",
+          name: "Gezginler ve Hancı",
+          desc: "Şömine başında fısıltılar dönüyor; köşede kilitli bir sandık ve harita ruloları var.",
+          visual: "traveler"
+        },
         title: "Yol Kavşağındaki Kül Hanı",
         text: "Ateşi yeni canlanmış şöminenin başında farklı bölgelerden gezginler toplanmış. Köşedeki masada kapalı bir sandık ve harita ruloları duruyor.",
         options: [
@@ -721,6 +872,12 @@
       {
         id: "kadim_dikilitas",
         art: "monolith",
+        encounter: {
+          tag: "Karşılaşma · Kadim Gizem",
+          name: "Oymalı Dikilitaş ve Mekanizma",
+          desc: "Yosunlu taşların ortasında parlayan semboller, eski bir kilit ve yaklaşan yoğun sis.",
+          visual: "relic"
+        },
         title: "Rüzgârlı Dikilitaş Meydanı",
         text: "Çember biçiminde dizilmiş yosunlu taşların ortasında eski yazıtlarla kaplı bir dikilitaş yükseliyor. Çevredeki sis yavaşça yoğunlaşıyor.",
         options: [
@@ -753,6 +910,12 @@
       {
         id: "gece_kampi",
         art: "camp",
+        encounter: {
+          tag: "Karşılaşma · İz ve Erzak",
+          name: "Terk Edilmiş Kervan Kampı",
+          desc: "Taze nal izleri, devrilmiş çadır direği ve küllerin altında saklı izler.",
+          visual: "scout"
+        },
         title: "Sönmüş Kervan Kampı",
         text: "Tepenin ardında yeni terk edilmiş bir kamp alanı buldun. Küller hâlâ ılık, çadırlardan birinin direği devrilmiş ve çevrede nal izleri var.",
         options: [
@@ -785,6 +948,12 @@
       {
         id: "sisli_kopru",
         art: "bridge",
+        encounter: {
+          tag: "Karşılaşma · Geçit Muhafızı",
+          name: "Fenerli Köprü Nöbetçisi",
+          desc: "Uçurumun diğer ucunda fener sallayan sert bakışlı bir geçit bekçisi.",
+          visual: "warden"
+        },
         title: "Halatlı Uçurum Köprüsü",
         text: "Derin vadinin üzerinden eski ahşap ve halatlardan yapılmış uzun bir köprü uzanıyor. Karşı tarafta nöbetçi feneri rüzgârda sallanıyor.",
         options: [
@@ -817,6 +986,12 @@
       {
         id: "haydut_pususu",
         art: "battle",
+        encounter: {
+          tag: "Karşılaşma · Tehdit",
+          name: "Kızıl Sancaklı Kaptan",
+          desc: "Boğazı tutmuş kalkanlı birlik ve haraç isteyen zırhlı komutan.",
+          visual: "raiders"
+        },
         title: "Kızıl Sancaklı Pusu",
         text: "Dar boğazın iki yanından kalkanlı gölgeler belirdi. Başlarındaki kaptan, yolun kapalı olduğunu söyleyip haraç istiyor.",
         options: [
@@ -849,6 +1024,12 @@
       {
         id: "liman_iskelesi",
         art: "port",
+        encounter: {
+          tag: "Karşılaşma · Denizciler",
+          name: "Fırtına Kaptanı",
+          desc: "Sis dağılmadan açılmaya hazırlanan denizci ve ticaret defterleri.",
+          visual: "captain"
+        },
         title: "Fırtına İskelesi",
         text: "Dalgalar eski ahşap direklere çarpıyor. İskeledeki kaptan, sis dağılmadan açılmak için cesur bir yardımcı veya güvenilir bir göz arıyor.",
         options: [
@@ -897,10 +1078,135 @@
     let droneGain = null;
     let game = null;
 
-    function ensureAudio() {
-      if (!audioCtx) {
-        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    function buildPortraitSVG(person, isMother = false) {
+      const skin = "#e0b08a";
+      const hair = person.hair || "#3b2f2f";
+      const cloak = person.cloak || "#4a5568";
+      const accent = isMother ? "#e5b052" : "#56b2e8";
+
+      const headGear = isMother
+        ? `<path d="M16 32 Q36 8 56 32 L54 44 L18 44 Z" fill="${hair}"/>
+           <path d="M18 34 Q36 22 54 34" stroke="${accent}" stroke-width="2" fill="none"/>`
+        : `<path d="M18 30 Q36 10 54 30 L52 38 L20 38 Z" fill="${hair}"/>
+           <path d="M22 44 Q36 53 50 44" stroke="${hair}" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+
+      let prop = "";
+      if (person.visual === "smith") {
+        prop = `<path d="M52 54 L66 44 L69 48 L55 58 Z" fill="#cbd5e1"/><rect x="65" y="42" width="5" height="9" rx="1" fill="#94a3b8"/>`;
+      } else if (person.visual === "ranger" || person.visual === "rider") {
+        prop = `<path d="M58 24 Q68 42 58 60" stroke="#d97706" stroke-width="2.5" fill="none"/>`;
+      } else if (person.visual === "scribe" || person.visual === "envoy") {
+        prop = `<rect x="52" y="45" width="12" height="15" rx="1.5" fill="#fef3c7"/><line x1="54" y1="49" x2="62" y2="49" stroke="#92400e" stroke-width="1.2"/>`;
+      } else if (person.visual === "bannerman" || person.visual === "shieldmaiden") {
+        prop = `<circle cx="58" cy="53" r="9" fill="#334155" stroke="${accent}" stroke-width="2"/>`;
+      } else if (person.visual === "healer") {
+        prop = `<circle cx="58" cy="52" r="6" fill="#4cc38a" opacity="0.85"/><path d="M58 49 V55 M55 52 H61" stroke="#0f172a" stroke-width="1.5"/>`;
       }
+
+      return `
+        <svg viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="pbg_${person.visual}" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#1e293b"/>
+              <stop offset="100%" stop-color="#0f172a"/>
+            </linearGradient>
+          </defs>
+          <rect width="72" height="72" fill="url(#pbg_${person.visual})"/>
+          <circle cx="36" cy="26" r="18" fill="${accent}" opacity="0.14"/>
+          <path d="M12 72 Q14 52 36 52 Q58 52 60 72 Z" fill="${cloak}"/>
+          <rect x="31" y="44" width="10" height="10" rx="3" fill="${skin}"/>
+          <ellipse cx="36" cy="34" rx="12" ry="14" fill="${skin}"/>
+          <circle cx="31.5" cy="34" r="1.4" fill="#1e293b"/>
+          <circle cx="40.5" cy="34" r="1.4" fill="#1e29b8"/>
+          ${headGear}
+          ${prop}
+        </svg>
+      `;
+    }
+
+    function buildEncounterSVG(visual) {
+      const palettes = {
+        raiders: { bg1: "#2b1418", bg2: "#120a0d", color: "#e56b6f" },
+        merchant: { bg1: "#292014", bg2: "#120e0a", color: "#e5b052" },
+        traveler: { bg1: "#1c2432", bg2: "#0d121a", color: "#56b2e8" },
+        relic: { bg1: "#182826", bg2: "#0b1413", color: "#4cc38a" },
+        scout: { bg1: "#232518", bg2: "#10120b", color: "#d4b456" },
+        warden: { bg1: "#241b2e", bg2: "#100c16", color: "#b794f4" },
+        captain: { bg1: "#142430", bg2: "#091218", color: "#56b2e8" }
+      };
+      const p = palettes[visual] || palettes.traveler;
+
+      let art = "";
+      if (visual === "raiders") {
+        art = `
+          <path d="M16 84 Q20 56 42 56 Q64 56 68 84 Z" fill="#4a1c24"/>
+          <circle cx="42" cy="36" r="13" fill="#d9a382"/>
+          <path d="M27 32 L57 32 L54 22 L30 22 Z" fill="#334155"/>
+          <line x1="62" y1="20" x2="62" y2="74" stroke="#e2e8f0" stroke-width="2.5"/>
+          <path d="M62 22 L76 28 L62 35 Z" fill="${p.color}"/>
+        `;
+      } else if (visual === "relic") {
+        art = `
+          <rect x="33" y="20" width="18" height="48" rx="3" fill="#1e293b" stroke="${p.color}" stroke-width="2"/>
+          <polygon points="42,32 48,42 42,52 36,42" fill="${p.color}" class="glow-anim"/>
+          <circle cx="42" cy="42" r="18" fill="${p.color}" opacity="0.16" class="glow-anim"/>
+        `;
+      } else if (visual === "captain") {
+        art = `
+          <path d="M16 84 Q20 56 42 56 Q64 56 68 84 Z" fill="#1e3a5f"/>
+          <circle cx="42" cy="36" r="13" fill="#e0b08a"/>
+          <path d="M22 30 Q42 18 62 30 L56 36 L28 36 Z" fill="#0f172a" stroke="${p.color}" stroke-width="1.5"/>
+          <circle cx="64" cy="58" r="7" fill="#f59e0b" opacity="0.85" class="glow-anim"/>
+        `;
+      } else {
+        art = `
+          <path d="M16 84 Q20 56 42 56 Q64 56 68 84 Z" fill="#283548"/>
+          <circle cx="42" cy="36" r="13" fill="#e0b08a"/>
+          <path d="M28 28 Q42 16 56 28" stroke="${p.color}" stroke-width="3" fill="none"/>
+          <circle cx="64" cy="46" r="5" fill="${p.color}" class="glow-anim"/>
+        `;
+      }
+
+      return `
+        <svg viewBox="0 0 84 84" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="ebg_${visual}" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${p.bg1}"/>
+              <stop offset="100%" stop-color="${p.bg2}"/>
+            </linearGradient>
+          </defs>
+          <rect width="84" height="84" fill="url(#ebg_${visual})"/>
+          ${art}
+        </svg>
+      `;
+    }
+
+    function updateParentsPreview() {
+      const dad = FATHERS.find(f => f.id === document.getElementById("fatherSelect").value) || FATHERS[0];
+      const mom = MOTHERS.find(m => m.id === document.getElementById("motherSelect").value) || MOTHERS[0];
+
+      document.getElementById("parentsPreview").innerHTML = `
+        <div class="portrait-card">
+          <div class="portrait-box">${buildPortraitSVG(dad, false)}</div>
+          <div>
+            <div class="portrait-role">Baba Geçmişi</div>
+            <div class="portrait-name">${dad.title}</div>
+            <div class="portrait-perk">${dad.perk}</div>
+          </div>
+        </div>
+        <div class="portrait-card">
+          <div class="portrait-box">${buildPortraitSVG(mom, true)}</div>
+          <div>
+            <div class="portrait-role">Anne Geçmişi</div>
+            <div class="portrait-name">${mom.title}</div>
+            <div class="portrait-perk">${mom.perk}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function ensureAudio() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
       if (audioCtx.state === "suspended") audioCtx.resume();
     }
 
@@ -959,13 +1265,8 @@
     }
 
     function stopMusic() {
-      if (musicTimer) {
-        clearInterval(musicTimer);
-        musicTimer = null;
-      }
-      if (droneGain && audioCtx) {
-        droneGain.gain.setTargetAtTime(0, audioCtx.currentTime, 0.15);
-      }
+      if (musicTimer) { clearInterval(musicTimer); musicTimer = null; }
+      if (droneGain && audioCtx) droneGain.gain.setTargetAtTime(0, audioCtx.currentTime, 0.15);
       if (droneOsc1) { try { droneOsc1.stop(); } catch (_) {} droneOsc1 = null; }
       if (droneOsc2) { try { droneOsc2.stop(); } catch (_) {} droneOsc2 = null; }
       droneGain = null;
@@ -980,7 +1281,6 @@
       const root = region.theme.root;
       const scale = region.theme.scale;
 
-      // Hafif atmosferik drone (kök + beşli)
       droneGain = audioCtx.createGain();
       droneGain.gain.value = 0.001;
       const filter = audioCtx.createBiquadFilter();
@@ -994,14 +1294,13 @@
       droneOsc1.frequency.value = root / 2;
       droneOsc2 = audioCtx.createOscillator();
       droneOsc2.type = "triangle";
-      droneOsc2.frequency.value = (root / 2) * 1.498; // Beşli
+      droneOsc2.frequency.value = (root / 2) * 1.498;
       droneOsc1.connect(droneGain);
       droneOsc2.connect(droneGain);
       droneOsc1.start();
       droneOsc2.start();
       droneGain.gain.setTargetAtTime(masterVolume * 0.08, audioCtx.currentTime, 0.6);
 
-      // Prosedürel lavta/arp tınısı
       let step = 0;
       musicTimer = setInterval(() => {
         if (!musicEnabled || !audioCtx) return;
@@ -1023,7 +1322,6 @@
         osc.stop(audioCtx.currentTime + 1.2);
 
         if (step % 4 === 0) {
-          // Hafif davul vurgusu
           const drum = audioCtx.createOscillator();
           const dg = audioCtx.createGain();
           drum.type = "sine";
@@ -1059,15 +1357,15 @@
 
       if (artType === "river") {
         extra = `
-          <g class="wave-anim" opacity="0.65">
-            <path d="M0 198 Q40 190 80 198 T160 198 T240 198 T320 198 T400 198 T480 198 T560 198 T640 198 T720 198 T800 198 T880 198 V250 H0 Z" fill="${t.accent}" opacity="0.3"/>
-            <path d="M0 212 Q50 204 100 212 T200 212 T300 212 T400 212 T500 212 T600 212 T700 212 T800 212 V250 H0 Z" fill="#183645" opacity="0.85"/>
+          <g class="wave-anim" opacity="0.7">
+            <path d="M0 198 Q40 190 80 198 T160 198 T240 198 T320 198 T400 198 T480 198 T560 198 T640 198 T720 198 T800 198 T880 198 V250 H0 Z" fill="${t.accent}" opacity="0.32"/>
+            <path d="M0 212 Q50 204 100 212 T200 212 T300 212 T400 212 T500 212 T600 212 T700 212 T800 212 V250 H0 Z" fill="#183645" opacity="0.88"/>
           </g>
         `;
       } else if (artType === "tavern" || artType === "camp") {
         extra = `
-          <path d="M350 185 L380 140 L410 185 Z" fill="#14181f" opacity="0.9"/>
-          <circle cx="380" cy="186" r="24" fill="${t.accent}" class="glow-anim" opacity="0.3"/>
+          <path d="M350 185 L380 140 L410 185 Z" fill="#14181f" opacity="0.92"/>
+          <circle cx="380" cy="186" r="24" fill="${t.accent}" class="glow-anim" opacity="0.34"/>
           <path d="M372 192 Q380 162 388 192 Z" fill="#ff9f43" class="fire-anim"/>
           <path d="M376 192 Q380 172 384 192 Z" fill="#ffe082" class="fire-anim"/>
           <circle cx="374" cy="168" r="2" fill="#ffd166" class="ember-1"/>
@@ -1076,9 +1374,9 @@
         `;
       } else if (artType === "monolith") {
         extra = `
-          <rect x="366" y="78" width="28" height="118" rx="4" fill="#1b222c" stroke="${t.accent}" stroke-opacity="0.45"/>
+          <rect x="366" y="78" width="28" height="118" rx="4" fill="#1b222c" stroke="${t.accent}" stroke-opacity="0.5"/>
           <line x1="380" y1="95" x2="380" y2="165" stroke="${t.accent}" stroke-width="2" class="glow-anim"/>
-          <circle cx="380" cy="128" r="28" fill="${t.accent}" class="glow-anim" opacity="0.22"/>
+          <circle cx="380" cy="128" r="28" fill="${t.accent}" class="glow-anim" opacity="0.24"/>
           <rect x="315" y="160" width="14" height="32" rx="3" fill="#1b222c"/>
           <rect x="430" y="156" width="14" height="36" rx="3" fill="#1b222c"/>
         `;
@@ -1091,9 +1389,9 @@
         `;
       } else if (artType === "bridge") {
         extra = `
-          <path d="M120 155 Q380 205 640 155" stroke="${t.accent}" stroke-width="3" fill="none" opacity="0.7"/>
-          <path d="M120 140 Q380 185 640 140" stroke="#8f9bb0" stroke-width="1.5" fill="none" opacity="0.6"/>
-          <circle cx="642" cy="136" r="10" fill="${t.accent}" class="glow-anim" opacity="0.65"/>
+          <path d="M120 155 Q380 205 640 155" stroke="${t.accent}" stroke-width="3" fill="none" opacity="0.72"/>
+          <path d="M120 140 Q380 185 640 140" stroke="#8f9bb0" stroke-width="1.5" fill="none" opacity="0.62"/>
+          <circle cx="642" cy="136" r="10" fill="${t.accent}" class="glow-anim" opacity="0.68"/>
         `;
       } else if (artType === "port") {
         extra = `
@@ -1102,12 +1400,11 @@
           <rect x="510" y="148" width="10" height="46" fill="#1b1512"/>
           <path d="M590 142 L610 142 L606 78 L594 78 Z" fill="#232a35"/>
           <circle cx="600" cy="76" r="14" fill="${t.accent}" class="glow-anim" opacity="0.75"/>
-          <g class="wave-anim" opacity="0.6">
-            <path d="M0 198 Q40 190 80 198 T160 198 T240 198 T320 198 T400 198 T480 198 T560 198 T640 198 T720 198 T800 198 T880 198 V250 H0 Z" fill="${t.accent}" opacity="0.26"/>
+          <g class="wave-anim" opacity="0.62">
+            <path d="M0 198 Q40 190 80 198 T160 198 T240 198 T320 198 T400 198 T480 198 T560 198 T640 198 T720 198 T800 198 T880 198 V250 H0 Z" fill="${t.accent}" opacity="0.28"/>
           </g>
         `;
       } else {
-        // pass / default: kale & sancak
         extra = `
           <rect x="540" y="110" width="34" height="80" fill="#161b22"/>
           <rect x="536" y="102" width="42" height="10" fill="#1f2731"/>
@@ -1119,14 +1416,14 @@
       return `
         <svg viewBox="0 0 760 240" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+            <linearGradient id="skyGrad_${region.id}" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stop-color="${t.skyTop}"/>
               <stop offset="100%" stop-color="${t.skyBot}"/>
             </linearGradient>
           </defs>
-          <rect width="760" height="240" fill="url(#skyGrad)"/>
-          <circle cx="620" cy="56" r="24" fill="${t.accent}" opacity="0.88"/>
-          <circle cx="620" cy="56" r="46" fill="${t.accent}" opacity="0.14" class="glow-anim"/>
+          <rect width="760" height="240" fill="url(#skyGrad_${region.id})"/>
+          <circle cx="620" cy="56" r="24" fill="${t.accent}" opacity="0.9"/>
+          <circle cx="620" cy="56" r="46" fill="${t.accent}" opacity="0.16" class="glow-anim"/>
           <circle cx="110" cy="40" r="1.4" fill="#fff" opacity="0.65"/>
           <circle cx="240" cy="28" r="1.2" fill="#fff" opacity="0.5"/>
           <circle cx="420" cy="48" r="1.5" fill="#fff" opacity="0.6"/>
@@ -1137,10 +1434,8 @@
           ${extra}
         </svg>
         <div class="scene-overlay">
-          <div>
-            <div class="scene-title">${title}</div>
-            <div class="scene-sub">${subtitle}</div>
-          </div>
+          <div class="scene-title">${title}</div>
+          <div class="scene-sub">${subtitle}</div>
         </div>
       `;
     }
@@ -1168,6 +1463,7 @@
       document.getElementById("fatherSelect").innerHTML = FATHERS.map(f => `<option value="${f.id}">${f.title} (+${f.bonus} ${f.stat.toUpperCase()})</option>`).join("");
       document.getElementById("motherSelect").innerHTML = MOTHERS.map(m => `<option value="${m.id}">${m.title} (+${m.bonus} ${m.stat.toUpperCase()})</option>`).join("");
       updateSetupPreview();
+      updateParentsPreview();
     }
 
     function pickRandom(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
@@ -1180,6 +1476,7 @@
       document.getElementById("fatherSelect").value = pickRandom(FATHERS).id;
       document.getElementById("motherSelect").value = pickRandom(MOTHERS).id;
       updateSetupPreview();
+      updateParentsPreview();
       playSfx("click");
     }
 
@@ -1187,6 +1484,7 @@
       document.getElementById("gamePanel").classList.add("hidden");
       document.getElementById("setupPanel").classList.remove("hidden");
       updateSetupPreview();
+      updateParentsPreview();
     }
 
     function resetSave() {
@@ -1220,6 +1518,8 @@
         mode: selectedMode,
         name,
         regionId: region.id,
+        fatherId: father.id,
+        motherId: mother.id,
         fatherTitle: father.title,
         motherTitle: mother.title,
         turn: 1,
@@ -1426,6 +1726,8 @@
 
       const region = getActiveRegion();
       const scene = SCENES.find(s => s.id === game.currentSceneId) || SCENES[0];
+      const dad = FATHERS.find(f => f.id === game.fatherId) || FATHERS[0];
+      const mom = MOTHERS.find(m => m.id === game.motherId) || MOTHERS[0];
       const troopPower = game.troops.reduce((sum, t) => sum + t.count * t.power, 0);
       const hpPct = Math.round((game.hp / game.maxHp) * 100);
 
@@ -1441,6 +1743,17 @@
         <div class="stat-box"><div class="stat-label">Kuv / Ati / Zek</div><div class="stat-val">${game.stats.kuvvet} / ${game.stats.atiklik} / ${game.stats.zeka}</div></div>
       `;
 
+      document.getElementById("lineageStrip").innerHTML = `
+        <div class="lineage-pill">
+          <div class="mini-ava">${buildPortraitSVG(dad, false)}</div>
+          <span><strong>Baba:</strong> ${game.fatherTitle}</span>
+        </div>
+        <div class="lineage-pill">
+          <div class="mini-ava">${buildPortraitSVG(mom, true)}</div>
+          <span><strong>Anne:</strong> ${game.motherTitle}</span>
+        </div>
+      `;
+
       const badges = [
         `Karakter: ${game.name}`,
         `Mod: ${game.mode === "choice" ? "Sadece Seçim" : "Açık Dünya"}`,
@@ -1451,6 +1764,16 @@
       document.getElementById("metaLine").innerHTML = badges.map(b => `<span class="badge">${b}</span>`).join("");
 
       document.getElementById("sceneFrame").innerHTML = buildSceneSVG(region, scene.art, scene.title, `${region.name} · Tur ${game.turn}`);
+
+      const enc = scene.encounter;
+      document.getElementById("encounterCard").innerHTML = `
+        <div class="encounter-box">${buildEncounterSVG(enc.visual)}</div>
+        <div>
+          <div class="encounter-tag">${enc.tag}</div>
+          <div class="encounter-title">${enc.name}</div>
+          <p class="encounter-desc">${enc.desc}</p>
+        </div>
+      `;
 
       const rollBanner = document.getElementById("rollBanner");
       if (game.lastRoll) {
